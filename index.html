@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>◉ FRENCH MATH</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+html,body{
+  background:#050505;
+  width:100%;height:100%;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:none;
+  -webkit-user-select:none;user-select:none;
+  font-family:'VT323',monospace;
+}
+
+#init{
+  position:fixed;inset:0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#050505;gap:0;
+}
+#init-canvas{position:absolute;inset:0;opacity:0.15;}
+.init-wordmark{
+  position:relative;z-index:2;
+  font-size:clamp(64px,18vw,120px);
+  line-height:0.88;
+  letter-spacing:2px;
+  text-align:center;
+  background:linear-gradient(135deg,#ff2200 0%,#ff6600 30%,#ffcc00 55%,#ff0044 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 40px rgba(255,40,0,0.5));
+}
+.init-sub{
+  position:relative;z-index:2;
+  font-family:'VT323',monospace;
+  font-size:14px;letter-spacing:6px;
+  color:#331100;margin-top:12px;margin-bottom:36px;
+  text-transform:uppercase;
+}
+#init-btn{
+  position:relative;z-index:2;
+  background:transparent;
+  border:none;
+  color:#441100;
+  font-family:'VT323',monospace;
+  font-size:22px;letter-spacing:8px;
+  text-transform:uppercase;
+  cursor:pointer;
+  padding:14px 0;
+  width:200px;
+  text-align:center;
+  transition:color .15s;
+  outline:1px solid #1a0500;
+}
+#init-btn:hover{color:#ff2200;outline-color:#ff2200;}
+#init-btn:active{transform:translate(1px,1px);}
+
+#bpm-select{
+  position:relative;z-index:2;
+  display:flex;gap:6px;margin-bottom:22px;
+}
+.bpm-btn{
+  background:transparent;
+  border:none;
+  outline:1px solid #1a0500;
+  color:#331100;
+  font-family:'VT323',monospace;
+  font-size:18px;letter-spacing:4px;
+  text-transform:uppercase;
+  cursor:pointer;
+  padding:8px 0;
+  width:64px;
+  text-align:center;
+  transition:color .12s, outline-color .12s;
+}
+.bpm-btn:hover{color:#ff4400;outline-color:#ff4400;}
+.bpm-btn.active{color:#ff2200;outline-color:#ff2200;}
+
+#main{
+  position:fixed;inset:0;
+  display:none;
+}
+
+#xy{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  touch-action:none;
+  cursor:crosshair;
+  image-rendering:pixelated;
+}
+
+#hud{
+  position:absolute;inset:0;
+  pointer-events:none;
+  transition:opacity 1.2s ease;
+}
+#hud.hidden{opacity:0;}
+
+.hud-corner{
+  position:absolute;
+  font-family:'VT323',monospace;
+  font-size:13px;
+  letter-spacing:3px;
+  color:rgba(255,80,0,0.25);
+  text-transform:uppercase;
+  line-height:1.4;
+}
+.hud-tl{top:12px;left:14px;}
+.hud-tr{top:12px;right:14px;text-align:right;}
+.hud-bl{bottom:16px;left:14px;}
+.hud-br{bottom:16px;right:14px;text-align:right;}
+
+#step-bar{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  display:flex;gap:1px;padding:0 1px;
+}
+.step-pip{flex:1;background:#0d0d0d;transition:background .04s;}
+.step-pip.on{background:#ff2200;}
+
+/* XY cursor crosshair lines */
+#xy-cursor{
+  position:absolute;inset:0;pointer-events:none;
+  overflow:hidden;
+}
+#xy-hline,#xy-vline{
+  position:absolute;
+  background:rgba(255,60,0,0.12);
+  transition:none;
+}
+#xy-hline{height:1px;left:0;right:0;}
+#xy-vline{width:1px;top:0;bottom:0;}
+
+.touch-ring{
+  position:absolute;
+  border-radius:50%;
+  border:2px solid rgba(255,60,0,0.6);
+  pointer-events:none;
+  animation:ring-out 0.5s ease-out forwards;
+  transform:translate(-50%,-50%) scale(0);
+}
+@keyframes ring-out{
+  0%{transform:translate(-50%,-50%) scale(0);opacity:1;}
+  100%{transform:translate(-50%,-50%) scale(4);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div id="init">
+  <canvas id="init-canvas"></canvas>
+  <div class="init-wordmark">FRENCH<br>MATH</div>
+  <div class="init-sub">foul instrument</div>
+  <div id="bpm-select">
+    <button class="bpm-btn" data-bpm="100">100</button>
+    <button class="bpm-btn active" data-bpm="110">110</button>
+    <button class="bpm-btn" data-bpm="120">120</button>
+    <button class="bpm-btn" data-bpm="130">130</button>
+  </div>
+  <button id="init-btn">[ NOISE ]</button>
+</div>
+
+<div id="main">
+  <canvas id="xy"></canvas>
+  <div id="xy-cursor">
+    <div id="xy-hline"></div>
+    <div id="xy-vline"></div>
+  </div>
+
+  <div id="hud">
+    <div id="step-bar"></div>
+
+    <div class="hud-corner hud-tl">
+      <div id="hud-title">FRENCH MATH</div>
+  <div id="hud-bpm">110 BPM</div>
+    </div>
+
+    <div class="hud-corner hud-tr">
+      <div id="hud-scale">BAYATI</div>
+      <div id="hud-root">D</div>
+    </div>
+
+    <div class="hud-corner hud-bl">
+      <div id="hud-fuzz">MFF · SCORCH</div>
+      <div id="hud-steps">5 ST</div>
+    </div>
+
+    <div class="hud-corner hud-br">
+      <div id="hud-bass">MUD SAW</div>
+      <div id="hud-lead">SCREAM SAW</div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ════════════════════════════════════════════════════════
+// OSEES / A FOUL FORM CONFIG
+// XY IS THE INSTRUMENT — controls everything:
+//
+//  X-axis (left→right):
+//    - Scorch filter sweep (dark mud → screaming upper mids)
+//    - Scale color (consonant left → dissonant/microtonal right)
+//    - Hat density (sparse → relentless)
+//    - Beat complexity (left=simpler/clean → right=syncopated/fills)
+//
+//  Y-axis (bottom→top):
+//    - Destruction/drive level (tight → blown-out)
+//    - Kick density + tom aggression (laid back → pummeling)
+//    - Meter complexity (simple left-bottom → odd-time top-right)
+//    - Pattern mutation rate (slow → fast)
+//    - Ghost note density (bottom=dry → top=trashy/ghost-heavy)
+//
+//  Quadrant behavior:
+//    BL (low X, low Y): sparse, dark, minimal — bass drone, clean hits
+//    BR (high X, low Y): bright scorch, light drums, acid lead, syncopated
+//    TL (low X, high Y): brutal mud, dense kick, simple meter, ghost-heavy
+//    TR (high X, high Y): full chaos — odd meter, noise wall, max drive, fill city
+// ════════════════════════════════════════════════════════
+
+let BPM = 110;
+
+const HUD_HIDE_MS = 3500;
+
+// Meter pools — unlocked by Y position
+const STEP_POOL_SIMPLE = [4,5,6];
+const STEP_POOL_MID    = [5,6,7,8];
+const STEP_POOL_CHAOS  = [5,6,7,8,11,12];
+const STEP_POOL_ALL    = [4,5,6,7,8,11,12];
+
+// Evolution intervals — dynamically driven by XY
+let SCALE_CHANGE_MS   = 24000;
+let METER_CHANGE_MS   = 18000;
+let VOICE_CHANGE_MS   = 21000;
+let PATTERN_MUTATE_MS = 6000;
+
+// ════════════════════════════════════════════════════════
+// AUDIO NODES
+// ════════════════════════════════════════════════════════
+
+let actx, outputLimiter, masterDryBus, masterComp;
+let kickHP, kickEQ, kickLevel, tomEQ, tomLevel, hatHP, hatLP, hatLevel;
+let snareHP, snareLP, snareLevel;
+let drumDryBus, drumFXSend;
+let drumODPre, drumODClip, drumODHP, drumODEQ, drumODPost;
+
+// MFF (Muff-style Fuzz) chain — three-stage hard clip + resonant LP
+let sharedFuzzInput;
+let mffPreGain, mffClip1, mffClip2, mffClip3;
+let mffToneLP, mffToneHP, mffResFilter, mffPost, mffWetGain;
+
+let bassGain, bassHP, bassLP, bassComp, bassLevel, bassDryOut, bassFXSend, bassODSend;
+let leadGain, leadHP, leadLP, leadComp, leadLevel, leadDryOut, leadFXSend, leadODSend;
+
+// ════════════════════════════════════════════════════════
+// PLAYBACK STATE
+// ════════════════════════════════════════════════════════
+
+let isPlaying = false, currentStep = 0, scheduleTimer = null, nextNoteTime = 0;
+let STEPS = 5, LEAD_STEPS = 5, timeSig = 5;
+
+let drumsPlaying = true;
+let bassActive = false, bassPlayingActive = false;
+let leadActive = false, leadPlayingActive = false;
+
+let kickPattern = [], tomPattern = [], hatPattern = [], snarePattern = [];
+let bassPattern = [], leadPattern = [], leadStepCounter = 0;
+
+// ════════════════════════════════════════════════════════
+// LOOP COUNTER — track how many full bar sweeps have passed
+// Used to trigger end-of-loop fills and changeups.
+// A "loop" = timeSig steps. We count bars elapsed.
+// ════════════════════════════════════════════════════════
+
+let barCount = 0;           // increments each time step wraps to 0
+let fillArmed = false;      // true when a fill should fire on next bar
+let fillType = 'ghost';     // 'ghost' | 'cascade' | 'flam' | 'reverse'
+let fillPattern = null;     // override pattern for fill bar (per voice)
+
+// Track which bar in a 4-bar phrase we're on (0..3)
+// End-of-phrase (bar 3) = the "4th bar" where fills happen most
+let phraseBar = 0;
+const PHRASE_LEN = 4; // bars per phrase; fills on bar 3 (every 4th bar) + sometimes bar 1 (every 8th)
+
+// ════════════════════════════════════════════════════════
+// SOUND PARAMS
+// ════════════════════════════════════════════════════════
+
+let kickFreq = 55, kickDecay = 0.22, kickType = 'sine';
+let tomFreq = 180,  tomDecay = 0.14, tomType = 'sine';
+let hatDecay = 0.040, snareDecay = 0.18;
+
+// Osees-style voices: blown-out, overdriven, filthy
+let bassVoice = 'MUD SAW', bassDecay = 0.38, bassOctave = 0, bassVolume = 0.90;
+let leadVoice = 'SCREAM SAW', leadDecay = 0.22, leadOctave = 2, leadVolume = 0.58;
+
+// Bass voices: weighted toward filthy/overdriven
+const BASS_VOICES = ['MUD SAW','FUZZ BASS','SYNTH SUB','GROWL','RUBBER','PICK BASS','MUD SAW','FUZZ BASS','SUB SINE','SLAP'];
+// Lead voices: weighted toward noise/scream
+const LEAD_VOICES = ['SCREAM SAW','ACID LEAD','MICRO SAW','SCORCH FM','BROKEN BELL','PHASED LEAD','SCREAM SAW','ACID LEAD','STAB','CLAVINET'];
+
+// ════════════════════════════════════════════════════════
+// SCALES / ROOTS — Bayati + chromatic dissonance favored
+// ════════════════════════════════════════════════════════
+
+const SCALES = {
+  'BAYATI':[0,1,3,5,7,8,10],
+  'HIJAZ':[0,1,4,5,7,8,11],
+  'SABA':[0,1,3,4,7,8,10],
+  'PELOG':[0,1,3,6,7,8,10],
+  'CHAHARGAH':[0,1,4,5,7,8,11],
+  'KURD':[0,1,3,5,7,8,10],
+  'ANATOLIAN':[0,1,3.5,5,7,8,10.5],
+  'NAHAWAND':[0,2,3,5,7,8,11],
+};
+const ROOTS = {
+  D:[36.71,73.42,146.83],G:[49.00,98.00,196.00],
+  A:[55.00,110.0,220.00],E:[41.20,82.41,164.81],
+  'B♭':[58.27,116.5,233.08],C:[32.70,65.41,130.81],
+  F:[43.65,87.31,174.61],'F#':[46.25,92.50,185.00]
+};
+
+let currentScaleName = 'BAYATI', currentIntervals = SCALES['BAYATI'];
+let currentRootHz = 73.42, currentRootName = 'D', microtuneOffset = 0;
+
+// ════════════════════════════════════════════════════════
+// XY STATE — with looping trail
+// ════════════════════════════════════════════════════════
+
+let xyX = 0.5, xyY = 0.5;
+let xyActive = false;
+let xyTrail = [];
+const TRAIL_MAX = 80;
+
+// XY complexity derived values (updated in applyXY)
+// These gate how busy/complex the drum programming is.
+let xyComplexity = 0.5;      // 0=minimal, 1=full chaos (diagonal blend)
+let xyGhostDensity = 0.5;    // Y-driven ghost saturation
+let xyFillRate = 0.5;        // X-driven fill frequency / complexity
+
+// XY loop buffer: records a gesture and loops it when finger lifts
+let xyLoop = [];
+let xyLoopPlaying = false;
+let xyLoopIdx = 0;
+let xyLoopTimer = null;
+const XY_LOOP_INTERVAL = 40; // ms between loop steps
+
+// ════════════════════════════════════════════════════════
+// UTILITY
+// ════════════════════════════════════════════════════════
+
+function centsShift(hz,c){return hz*Math.pow(2,c/1200);}
+function semiShift(hz,s){return hz*Math.pow(2,s/12);}
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+function rnd(lo,hi){return lo+Math.random()*(hi-lo);}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function buildPool(rootHz,octave,intervals){
+  const pool=[];
+  for(let o=0;o<=1;o++)
+    intervals.forEach(s=>pool.push(centsShift(rootHz*Math.pow(2,octave+o+s/12),microtuneOffset)));
+  return pool;
+}
+
+// ════════════════════════════════════════════════════════
+// WAVESHAPER CURVES — Osees-grade destruction
+// ════════════════════════════════════════════════════════
+
+function makeMuffClip(stage){
+  const n=512,c=new Float32Array(n);
+  const gain=[18,22,28][stage]||18;
+  const asym=stage===2?0.12:0;
+  for(let i=0;i<n;i++){
+    const x=(i*2/n)-1;
+    const clipped=Math.max(-(1-asym),Math.min(1+asym,x*gain));
+    c[i]=Math.tanh(clipped*1.5)*0.7;
+  }
+  return c;
+}
+
+function makeFuzzSquare(gain){
+  const n=512,c=new Float32Array(n),g=gain||12;
+  for(let i=0;i<n;i++){const x=(i*2/n)-1;c[i]=x===0?0:Math.sign(x)*Math.min(1,Math.pow(Math.abs(x)*g,0.3));}
+  return c;
+}
+
+// ════════════════════════════════════════════════════════
+// AUDIO INIT — MFF (Muff Fuzz) signal path
+// ════════════════════════════════════════════════════════
+
+function initAudio(){
+  actx = new (window.AudioContext||window.webkitAudioContext)();
+
+  outputLimiter = actx.createDynamicsCompressor();
+  outputLimiter.threshold.value=-1;outputLimiter.knee.value=2;outputLimiter.ratio.value=20;
+  outputLimiter.attack.value=0.0003;outputLimiter.release.value=0.04;
+  outputLimiter.connect(actx.destination);
+
+  masterDryBus = actx.createGain(); masterDryBus.gain.value=0.78;
+  masterComp = actx.createDynamicsCompressor();
+  masterComp.threshold.value=-10;masterComp.knee.value=4;masterComp.ratio.value=5;
+  masterComp.attack.value=0.003;masterComp.release.value=0.10;
+  masterDryBus.connect(masterComp);masterComp.connect(outputLimiter);
+
+  // ── MFF CHAIN
+  sharedFuzzInput = actx.createGain(); sharedFuzzInput.gain.value=1.0;
+
+  mffPreGain = actx.createGain(); mffPreGain.gain.value=14;
+
+  mffClip1 = actx.createWaveShaper(); mffClip1.curve=makeMuffClip(0); mffClip1.oversample='4x';
+  mffClip2 = actx.createWaveShaper(); mffClip2.curve=makeMuffClip(1); mffClip2.oversample='4x';
+  mffClip3 = actx.createWaveShaper(); mffClip3.curve=makeMuffClip(2); mffClip3.oversample='4x';
+
+  mffToneLP = actx.createBiquadFilter();
+  mffToneLP.type='lowpass'; mffToneLP.frequency.value=2200; mffToneLP.Q.value=0.5;
+
+  mffToneHP = actx.createBiquadFilter();
+  mffToneHP.type='highpass'; mffToneHP.frequency.value=90; mffToneHP.Q.value=0.5;
+
+  mffResFilter = actx.createBiquadFilter();
+  mffResFilter.type='bandpass'; mffResFilter.frequency.value=1200; mffResFilter.Q.value=6.0;
+
+  mffPost = actx.createDynamicsCompressor();
+  mffPost.threshold.value=-8;mffPost.knee.value=3;mffPost.ratio.value=12;
+  mffPost.attack.value=0.0008;mffPost.release.value=0.06;
+
+  mffWetGain = actx.createGain(); mffWetGain.gain.value=0.82;
+
+  sharedFuzzInput.connect(mffPreGain);
+  mffPreGain.connect(mffClip1);
+  mffClip1.connect(mffClip2);
+  mffClip2.connect(mffClip3);
+  mffClip3.connect(mffToneLP);
+  mffToneLP.connect(mffToneHP);
+  mffToneHP.connect(mffResFilter);
+  mffResFilter.connect(mffPost);
+  mffPost.connect(mffWetGain);
+  mffWetGain.connect(outputLimiter);
+
+  // ── DRUMS ──
+  kickHP = actx.createBiquadFilter();kickHP.type='highpass';kickHP.frequency.value=30;kickHP.Q.value=0.7;
+  kickEQ = actx.createBiquadFilter();kickEQ.type='peaking';kickEQ.frequency.value=2800;kickEQ.Q.value=1.2;kickEQ.gain.value=-6;
+  kickLevel = actx.createGain();kickLevel.gain.value=0.78;
+  kickHP.connect(kickEQ);kickEQ.connect(kickLevel);
+
+  tomEQ = actx.createBiquadFilter();tomEQ.type='highpass';tomEQ.frequency.value=70;tomEQ.Q.value=0.7;
+  tomLevel = actx.createGain();tomLevel.gain.value=0.58;
+  tomEQ.connect(tomLevel);
+
+  hatHP = actx.createBiquadFilter();hatHP.type='highpass';hatHP.frequency.value=7000;hatHP.Q.value=0.9;
+  hatLP = actx.createBiquadFilter();hatLP.type='lowpass';hatLP.frequency.value=16000;hatLP.Q.value=0.5;
+  hatLevel = actx.createGain();hatLevel.gain.value=0.30;
+  hatHP.connect(hatLP);hatLP.connect(hatLevel);
+
+  snareHP = actx.createBiquadFilter();snareHP.type='highpass';snareHP.frequency.value=120;snareHP.Q.value=0.7;
+  snareLP = actx.createBiquadFilter();snareLP.type='lowpass';snareLP.frequency.value=9000;snareLP.Q.value=0.5;
+  snareLevel = actx.createGain();snareLevel.gain.value=0.65;
+  snareHP.connect(snareLP);snareLP.connect(snareLevel);
+
+  // ── STATIC DRUM OVERDRIVE ──
+  drumODPre  = actx.createGain();   drumODPre.gain.value = 4.5;
+  drumODClip = actx.createWaveShaper();
+  drumODClip.oversample = '2x';
+  (function(){
+    const n=512, c=new Float32Array(n);
+    for(let i=0;i<n;i++){
+      const x=(i*2/n)-1;
+      const biased = x * 3.8 + 0.08;
+      c[i] = Math.tanh(biased) * 0.72;
+    }
+    drumODClip.curve = c;
+  })();
+  drumODEQ   = actx.createBiquadFilter();
+  drumODEQ.type='peaking'; drumODEQ.frequency.value=3200;
+  drumODEQ.Q.value=1.4; drumODEQ.gain.value=4.5;
+  drumODHP   = actx.createBiquadFilter();
+  drumODHP.type='highpass'; drumODHP.frequency.value=45; drumODHP.Q.value=0.6;
+  drumODPost = actx.createGain();   drumODPost.gain.value = 0.38;
+
+  drumODPre.connect(drumODClip);
+  drumODClip.connect(drumODHP);
+  drumODHP.connect(drumODEQ);
+  drumODEQ.connect(drumODPost);
+  drumODPost.connect(masterDryBus);
+
+  drumDryBus = actx.createGain();drumDryBus.gain.value=0.10;
+  drumFXSend = actx.createGain();drumFXSend.gain.value=0.68;
+  kickLevel.connect(drumDryBus);tomLevel.connect(drumDryBus);hatLevel.connect(drumDryBus);snareLevel.connect(drumDryBus);
+  kickLevel.connect(drumFXSend);tomLevel.connect(drumFXSend);hatLevel.connect(drumFXSend);snareLevel.connect(drumFXSend);
+  kickLevel.connect(drumODPre);tomLevel.connect(drumODPre);hatLevel.connect(drumODPre);snareLevel.connect(drumODPre);
+  drumDryBus.connect(masterDryBus);drumFXSend.connect(sharedFuzzInput);
+
+  // ── BASS ──
+  bassGain = actx.createGain();bassGain.gain.value=1.0;
+  bassHP = actx.createBiquadFilter();bassHP.type='highpass';bassHP.frequency.value=38;bassHP.Q.value=0.6;
+  bassLP = actx.createBiquadFilter();bassLP.type='lowpass';bassLP.frequency.value=320;bassLP.Q.value=1.2;
+  bassComp = actx.createDynamicsCompressor();
+  bassComp.threshold.value=-16;bassComp.knee.value=3;bassComp.ratio.value=6;
+  bassComp.attack.value=0.003;bassComp.release.value=0.12;
+  bassLevel = actx.createGain();bassLevel.gain.value=bassVolume;
+  bassDryOut = actx.createGain();bassDryOut.gain.value=0;
+  // ── BASS into OD: bumped up from 1.0 → 1.55 for more grit in the shared fuzz
+  bassFXSend = actx.createGain();bassFXSend.gain.value=1.55;
+  bassGain.connect(bassHP);bassHP.connect(bassLP);bassLP.connect(bassComp);bassComp.connect(bassLevel);
+  // ── BASS into drum OD: pre-filtered send so low end smears into the drum clip
+  bassODSend = actx.createGain(); bassODSend.gain.value = 0.72;
+  bassLevel.connect(bassDryOut);bassLevel.connect(bassFXSend);bassLevel.connect(bassODSend);
+  bassDryOut.connect(masterDryBus);bassFXSend.connect(sharedFuzzInput);bassODSend.connect(drumODPre);
+
+  // ── LEAD ──
+  leadGain = actx.createGain();leadGain.gain.value=1.0;
+  leadHP = actx.createBiquadFilter();leadHP.type='highpass';leadHP.frequency.value=300;leadHP.Q.value=0.7;
+  leadLP = actx.createBiquadFilter();leadLP.type='lowpass';leadLP.frequency.value=9000;leadLP.Q.value=0.7;
+  leadComp = actx.createDynamicsCompressor();
+  leadComp.threshold.value=-18;leadComp.knee.value=5;leadComp.ratio.value=4;
+  leadComp.attack.value=0.002;leadComp.release.value=0.08;
+  leadLevel = actx.createGain();leadLevel.gain.value=leadVolume;
+  leadDryOut = actx.createGain();leadDryOut.gain.value=0;
+  leadFXSend = actx.createGain();leadFXSend.gain.value=1;
+  // ── LEAD into drum OD: upper harmonics bleed into the drum clip character
+  leadODSend = actx.createGain(); leadODSend.gain.value = 0.18;
+  leadGain.connect(leadHP);leadHP.connect(leadLP);leadLP.connect(leadComp);leadComp.connect(leadLevel);
+  leadLevel.connect(leadDryOut);leadLevel.connect(leadFXSend);leadLevel.connect(leadODSend);
+  leadDryOut.connect(masterDryBus);leadFXSend.connect(sharedFuzzInput);leadODSend.connect(drumODPre);
+}
+
+// ════════════════════════════════════════════════════════
+// XY → EVERYTHING ENGINE
+// ════════════════════════════════════════════════════════
+
+let _lastXx=0.5,_lastXy=0.5,xyVelocity=0;
+
+// ── HALFTIME STATE
+// Detects XY stillness and transitions drums to a half-time groove.
+// In halftime: kick/snare fire at half rate (every other step), hats fill the gaps,
+// making it feel like the bar doubled in length.
+const HALFTIME_THRESH_MS = 500; // ms of stillness before halftime kicks in
+let xyStillSince = Date.now();
+let halftimeActive = false;
+let halftimeFade = 0;          // 0=normal, 1=full halftime (crossfades over bars)
+let htKickPat = [], htSnarePat = [], htHatPat = [], htTomPat = [];
+
+function genHalftimeKick(){
+  // Kick on beat 1 and the midpoint — wide, roomy feel
+  const p = new Array(STEPS).fill(null);
+  p[0] = [accent()];
+  // Second kick at ~60% through (gives the "dropped" feel)
+  const mid = Math.max(2, Math.floor(STEPS * 0.58));
+  p[mid] = [normal()];
+  // One ghost for movement
+  if(STEPS > 4 && Math.random() < 0.45){
+    const g = Math.floor(STEPS * 0.82);
+    if(g !== mid) p[g] = [ghost()];
+  }
+  return p;
+}
+
+function genHalftimeSnare(){
+  // Snare on beat 3 equivalent — the "slow" backbeat
+  const p = new Array(STEPS).fill(null);
+  const backbeat = Math.max(1, Math.floor(STEPS * 0.48));
+  p[backbeat] = [accent()];
+  // Ghost before the backbeat for anticipation
+  if(backbeat > 1 && Math.random() < 0.55 * xyGhostDensity){
+    p[backbeat - 1] = [ghost()];
+  }
+  return p;
+}
+
+function genHalftimeHat(){
+  // Hats fill the space — steady, not busy
+  const p = new Array(STEPS).fill(null);
+  for(let i = 0; i < STEPS; i++){
+    const isDownbeat = i === 0;
+    const prob = isDownbeat ? 0.85 : 0.30 + xyX * 0.35;
+    if(Math.random() < prob) p[i] = [isDownbeat ? accent() : normal()];
+  }
+  return p;
+}
+
+function enterHalftime(){
+  if(halftimeActive) return;
+  halftimeActive = true;
+  htKickPat  = genHalftimeKick();
+  htSnarePat = genHalftimeSnare();
+  htHatPat   = genHalftimeHat();
+  htTomPat   = genTom(); // reuse normal tom gen — still sounds good halftime
+  updateHUDLive();
+}
+
+function exitHalftime(){
+  if(!halftimeActive) return;
+  halftimeActive = false;
+  updateHUDLive();
+}
+
+let targetKickDensity = 0.15;
+let targetHatDensity  = 0.55;
+let targetTomDensity  = 0.08;
+let targetGhostProb   = 0.08;
+
+let rhythmChaos = 0;
+let lastDrumRoll = 0;
+
+// Returns the bounding-box diagonal of the current xyLoop buffer.
+// Near-zero = user held a point still. Large = active gesture sweep.
+function getLoopExtent(){
+  if(!xyLoop || xyLoop.length < 2) return 0;
+  let minX=1,maxX=0,minY=1,maxY=0;
+  for(let i=0;i<xyLoop.length;i++){
+    const p=xyLoop[i];
+    if(p.x<minX)minX=p.x; if(p.x>maxX)maxX=p.x;
+    if(p.y<minY)minY=p.y; if(p.y>maxY)maxY=p.y;
+  }
+  return Math.hypot(maxX-minX, maxY-minY);
+}
+
+function applyXY(){
+  if(!actx||!mffResFilter)return;
+  const now = actx.currentTime;
+
+  xyVelocity = Math.hypot(xyX-_lastXx, xyY-_lastXy);
+  _lastXx=xyX; _lastXy=xyY;
+
+  // ── MFF SCORCH
+  const scorchFreq = 750 * Math.pow(5500/750, xyX);
+  mffResFilter.frequency.cancelScheduledValues(now);
+  mffResFilter.frequency.setTargetAtTime(scorchFreq, now, 0.025);
+  const scorchQ = 3.0 + xyX * 10.0;
+  mffResFilter.Q.setTargetAtTime(scorchQ, now, 0.04);
+
+  const drive = 8 + xyY * 26;
+  mffPreGain.gain.setTargetAtTime(drive, now, 0.02);
+  const toneCutoff = 3500 - xyY * 2200;
+  mffToneLP.frequency.setTargetAtTime(Math.max(800, toneCutoff), now, 0.03);
+
+  // ── VOLUMES
+  const bVol = bassVolume * (0.60 + xyY * 0.60);
+  bassLevel.gain.setTargetAtTime(clamp(bVol, 0.25, 1.15), now, 0.04);
+  const lVol = leadVolume * (0.45 + xyX * 0.75);
+  leadLevel.gain.setTargetAtTime(clamp(lVol, 0.10, 0.92), now, 0.04);
+
+  // ── DRUM DENSITY TARGETS
+  targetKickDensity = 0.06 + xyY * 0.28;
+  targetHatDensity  = 0.30 + xyX * 0.55;
+  targetTomDensity  = 0.04 + (xyX*0.5 + xyY*0.5) * 0.18;
+  targetGhostProb   = 0.04 + xyY * 0.22;
+
+  // ── XY COMPLEXITY COMPOSITES
+  // xyComplexity: diagonal blend — how busy/syncopated patterns get
+  xyComplexity  = clamp(xyX * 0.55 + xyY * 0.45, 0, 1);
+  // xyGhostDensity: Y-driven ghost saturation
+  xyGhostDensity = clamp(0.05 + xyY * 0.80, 0, 1);
+  // xyFillRate: X-driven fill complexity, frequency of end-of-loop fills
+  xyFillRate     = clamp(0.10 + xyX * 0.90, 0, 1);
+
+  // ── RHYTHM CHAOS
+  rhythmChaos = xyVelocity * 18 + (xyX > 0.75 && xyY > 0.75 ? 0.4 : 0);
+  rhythmChaos = clamp(rhythmChaos, 0, 1);
+
+  // ── HALFTIME STILLNESS DETECTION
+  // Per-tick xyVelocity stays non-zero while the XY loop replays recorded points,
+  // so we also measure the spatial *extent* of the loop buffer. A tiny extent
+  // means the user effectively held still (or tapped a single point).
+  const stillThresh = 0.004;
+  const loopExtent  = xyLoopPlaying ? getLoopExtent() : xyVelocity;
+  if(loopExtent > stillThresh || xyVelocity > stillThresh * 3){
+    xyStillSince = Date.now();
+    if(halftimeActive) exitHalftime();
+  } else {
+    if(!halftimeActive && Date.now() - xyStillSince > HALFTIME_THRESH_MS){
+      enterHalftime();
+    }
+  }
+
+  const wallClock = Date.now();
+  const chaosRollInterval = 800 + (1 - rhythmChaos) * 4000;
+  if(rhythmChaos > 0.15 && wallClock - lastDrumRoll > chaosRollInterval){
+    lastDrumRoll = wallClock;
+    kickPattern  = genKick();
+    tomPattern   = genTom();
+    hatPattern   = genHat();
+    snarePattern = genSnare();
+  }
+
+  // ── EVOLUTION RATE
+  const evoSpeed = 0.25 + (xyX * 0.5 + xyY * 0.5);
+  SCALE_CHANGE_MS   = Math.round(30000 / evoSpeed);
+  METER_CHANGE_MS   = Math.round(22000 / evoSpeed);
+  PATTERN_MUTATE_MS = Math.round(7000  / evoSpeed);
+
+  currentMeterPool = xyY < 0.33 ? STEP_POOL_SIMPLE
+                   : xyY < 0.66 ? STEP_POOL_MID
+                   : xyX < 0.5  ? STEP_POOL_CHAOS
+                   : STEP_POOL_ALL;
+
+  // Microtune: X-right adds subtle fixed offset only — no random walk (causes pitch drift artefacts).
+  // Offset jumps infrequently to a quantised stable value; frozen in between so pitch stays clean.
+  const mtRange = xyX * 28; // max ±28 cents — noticeable colour, not "out of tune"
+  if(Math.random() < 0.008){ // ~once every 5s at 40ms loop tick — infrequent
+    const steps = [-mtRange, -mtRange*0.5, 0, 0, 0, mtRange*0.5, mtRange];
+    microtuneOffset = pick(steps);
+  }
+  // else: leave microtuneOffset completely unchanged — no drift
+
+  updateCursor();
+}
+
+let currentMeterPool = STEP_POOL_MID;
+
+function updateCursor(){
+  const hl = document.getElementById('xy-hline');
+  const vl = document.getElementById('xy-vline');
+  if(!hl||!vl)return;
+  hl.style.top = ((1-xyY)*100)+'%';
+  vl.style.left = (xyX*100)+'%';
+}
+
+// ════════════════════════════════════════════════════════
+// XY LOOP ENGINE
+// ════════════════════════════════════════════════════════
+
+function startXYLoop(){
+  if(xyLoop.length < 3) return;
+  xyLoopPlaying = true;
+  xyLoopIdx = 0;
+  clearInterval(xyLoopTimer);
+  xyLoopTimer = setInterval(()=>{
+    if(!xyLoopPlaying) return;
+    const pt = xyLoop[xyLoopIdx % xyLoop.length];
+    xyX = pt.x; xyY = pt.y;
+    xyTrail.push({x:xyX, y:xyY});
+    if(xyTrail.length > TRAIL_MAX) xyTrail.shift();
+    applyXY();
+    xyLoopIdx = (xyLoopIdx + 1) % xyLoop.length;
+  }, XY_LOOP_INTERVAL);
+}
+
+function stopXYLoop(){
+  xyLoopPlaying = false;
+  clearInterval(xyLoopTimer);
+}
+
+// ════════════════════════════════════════════════════════
+// PATTERN GENERATORS
+// Now XY-complexity-aware. Ghost density, syncopation,
+// and layering all gate on xyComplexity / xyGhostDensity.
+// ════════════════════════════════════════════════════════
+
+function mkHit(o,v,r='main'){return{offset:o,vel:v,role:r};}
+function ghost(o=0){return mkHit(o,0.05+Math.random()*0.12,'ghost');}
+function normal(o=0){return mkHit(o,0.52+Math.random()*0.20,'main');}
+function accent(o=0){return mkHit(o,0.85+Math.random()*0.14,'main');}
+// Flam: two near-simultaneous hits (first very soft, second full)
+function flam(offset=0){return[mkHit(offset,0.18+Math.random()*0.10,'ghost'),mkHit(offset+0.06,0.80+Math.random()*0.14,'main')];}
+
+function genKick(){
+  const p=new Array(STEPS).fill(null);
+  p[0]=[accent()];
+  for(let i=1;i<STEPS;i++){
+    const prob = targetKickDensity + (i % 2 === 0 ? 0.05 : -0.02);
+    if(Math.random() < prob) p[i]=[Math.random()<0.25?accent():normal()];
+  }
+  const midPt = Math.floor(STEPS * 0.55);
+  if(!p[midPt]) p[midPt]=[normal()];
+
+  // Ghost kicks — gate on xyGhostDensity
+  const ghostCutoff = 0.30 + (1 - xyGhostDensity) * 0.50; // harder to ghost at low Y
+  for(let i=1;i<STEPS;i++){
+    if(!p[i] && Math.random() < targetGhostProb * 0.6 * xyGhostDensity) p[i]=[ghost()];
+  }
+
+  // Complexity: add syncopated "skip" kicks between beats at high complexity
+  if(xyComplexity > 0.55){
+    for(let i=1;i<STEPS;i++){
+      if(!p[i] && Math.random() < xyComplexity * 0.18) p[i]=[ghost(0)];
+    }
+  }
+  // Very high complexity: occasional flam on beat 1
+  if(xyComplexity > 0.80 && Math.random() < 0.35){
+    p[0] = flam();
+  }
+  return p;
+}
+
+function genTom(){
+  const p=new Array(STEPS).fill(null);
+  const sp = Math.max(1, Math.floor(STEPS*0.42));
+  p[sp]=[accent()];
+  if(targetTomDensity > 0.10){
+    const s2 = Math.min(STEPS-1, Math.floor(STEPS*0.76));
+    if(s2!==sp) p[s2]=[normal()];
+  }
+  for(let i=0;i<STEPS;i++){
+    if(!p[i] && Math.random() < targetTomDensity) p[i]=[Math.random()<0.4?ghost():normal()];
+  }
+
+  // Complexity: add ghost toms before main hits at high complexity
+  if(xyComplexity > 0.60){
+    for(let i=1;i<STEPS;i++){
+      if(p[i] && p[i][0] && p[i][0].role==='main' && Math.random() < xyComplexity * 0.35){
+        // inject ghost on previous step
+        const prev = (i-1+STEPS)%STEPS;
+        if(!p[prev]) p[prev] = [ghost()];
+      }
+    }
+  }
+  return p;
+}
+
+function genHat(){
+  const p=new Array(STEPS).fill(null);
+  for(let i=0;i<STEPS;i++){
+    if(Math.random()<targetHatDensity){
+      p[i]=[i%2===0 ? normal() : (Math.random()<0.5?ghost():normal())];
+    }
+  }
+  p[0]=[accent()];
+
+  // Sixteenth subdivisions at high hat density (original behavior)
+  if(targetHatDensity > 0.70){
+    for(let i=0;i<STEPS;i++){
+      if(p[i] && Math.random()<0.4){
+        p[i]=[...p[i], ghost(0.5)];
+      }
+    }
+  }
+
+  // Complexity: add ghost hats between beats for choppy rhythm (XY right-side)
+  if(xyComplexity > 0.45){
+    const extraChance = (xyComplexity - 0.45) * 0.55;
+    for(let i=0;i<STEPS;i++){
+      if(p[i] && Math.random() < extraChance){
+        // half-step ghost before or after
+        const offset = Math.random() < 0.5 ? 0.25 : 0.75;
+        p[i] = [...p[i], ghost(offset)];
+      }
+    }
+  }
+
+  // Ghost upbeat hats on empty steps — xyGhostDensity gates this
+  for(let i=0;i<STEPS;i++){
+    if(!p[i] && Math.random() < xyGhostDensity * 0.28 && i%2!==0){
+      p[i]=[ghost()];
+    }
+  }
+  return p;
+}
+
+function genSnare(){
+  const p=new Array(STEPS).fill(null);
+  if(STEPS===4){
+    p[1]=[accent()]; p[3]=[accent()];
+  } else if(STEPS===5){
+    p[1]=[accent()]; p[3]=[normal()];
+  } else if(STEPS===6){
+    p[1]=[accent()]; p[4]=[accent()];
+  } else if(STEPS===7){
+    p[1]=[accent()]; p[3]=[normal()]; p[5]=[accent()];
+  } else if(STEPS===8){
+    p[2]=[accent()]; p[6]=[accent()];
+  } else if(STEPS===11){
+    p[2]=[accent()]; p[4]=[normal()]; p[6]=[accent()]; p[9]=[normal()];
+  } else if(STEPS===12){
+    p[3]=[accent()]; p[6]=[normal()]; p[9]=[accent()];
+  } else {
+    for(let i=1;i<STEPS;i+=Math.max(1,Math.floor(STEPS/3))){
+      p[i]=[i%2===0?normal():accent()];
+    }
+  }
+
+  // Ghost snares — xyGhostDensity gates count and velocity
+  const ghostChance = 0.05 + xyGhostDensity * 0.30;
+  for(let i=0;i<STEPS;i++){
+    if(!p[i] && Math.random() < ghostChance) p[i]=[ghost()];
+  }
+
+  // Complexity: cross-stick ghost on the beat before a snare (adds anticipation)
+  if(xyComplexity > 0.50){
+    for(let i=1;i<STEPS;i++){
+      if(p[i] && p[i][0].role==='main' && Math.random() < (xyComplexity-0.50)*0.50){
+        const prev=(i-1+STEPS)%STEPS;
+        if(!p[prev]) p[prev]=[ghost()];
+      }
+    }
+  }
+
+  // Complexity: add a "and" ghost before downbeat snare (flam tendency)
+  if(xyComplexity > 0.72 && Math.random() < 0.40){
+    for(let i=0;i<STEPS;i++){
+      if(p[i] && p[i][0].role==='main' && Math.random() < 0.45){
+        p[i] = [ghost(-0.0), ...p[i]]; // prepend quiet ghost (near-flam)
+      }
+    }
+  }
+
+  return p;
+}
+
+// ════════════════════════════════════════════════════════
+// FILL GENERATORS — end-of-loop changeups
+// These produce one-bar override patterns that fire at
+// phrase boundaries (every 4 bars, sometimes every 2).
+// xyFillRate controls how complex / frequent fills are.
+// ════════════════════════════════════════════════════════
+
+// Ghost roll fill: all steps get progressive ghost→accent cascade
+function genKickFill_CascadeDown(){
+  const p=new Array(STEPS).fill(null);
+  for(let i=0;i<STEPS;i++){
+    const ratio = i/(STEPS-1);
+    const vel = 0.08 + ratio * 0.90;
+    p[i]=[mkHit(0, vel, ratio>0.7?'main':'ghost')];
+  }
+  return p;
+}
+
+// Stutter fill: rapid doubles on last 2 steps
+function genKickFill_Stutter(){
+  const p=genKick(); // base pattern
+  const last2=[STEPS-2, STEPS-1];
+  last2.forEach(i=>{
+    if(i>=0) p[i]=[accent(), ghost(0.5)];
+  });
+  return p;
+}
+
+// Hat fill: 16th-note cascade all steps with crescendo
+function genHatFill_Cascade(){
+  const p=new Array(STEPS).fill(null);
+  for(let i=0;i<STEPS;i++){
+    const ratio=i/(STEPS-1);
+    p[i]=[mkHit(0, 0.12+ratio*0.70, ratio>0.6?'main':'ghost')];
+    if(ratio>0.6 && Math.random()<0.55) p[i].push(ghost(0.5));
+  }
+  return p;
+}
+
+// Hat fill: thin then explode
+function genHatFill_BuildExplode(){
+  const p=new Array(STEPS).fill(null);
+  const pivot=Math.floor(STEPS*0.60);
+  for(let i=0;i<pivot;i++) p[i]=[ghost()];
+  for(let i=pivot;i<STEPS;i++) p[i]=[accent(), ghost(0.5)];
+  return p;
+}
+
+// Snare fill: snare on every step last 3
+function genSnareFill_Roll(){
+  const p=genSnare();
+  const start=Math.max(0,STEPS-3);
+  for(let i=start;i<STEPS;i++){
+    const ratio=(i-start)/Math.max(1,(STEPS-1-start));
+    p[i]=[mkHit(0,0.30+ratio*0.65,'main')];
+  }
+  return p;
+}
+
+// Snare fill: flam cascade descending
+function genSnareFill_FlamBurst(){
+  const p=genSnare();
+  const burst=Math.max(1,Math.floor(STEPS*0.55));
+  for(let i=burst;i<STEPS;i++){
+    p[i]=flam();
+  }
+  return p;
+}
+
+// Tom fill: rolling through all steps
+function genTomFill_Roll(){
+  const p=new Array(STEPS).fill(null);
+  for(let i=0;i<STEPS;i++){
+    const ratio=i/(STEPS-1);
+    p[i]=[mkHit(0,0.20+ratio*0.72,'main')];
+    if(ratio>0.55&&Math.random()<0.45) p[i].push(ghost(0.5));
+  }
+  return p;
+}
+
+// Arm an end-of-loop fill for the next bar
+function armFill(){
+  // At low xyFillRate, fills are minimal (just ghost dusting)
+  // At high xyFillRate, fills are complex cascade/flam bursts
+  const r = Math.random();
+  const complexity = xyFillRate;
+
+  if(complexity < 0.25){
+    // Just scatter a few extra ghosts on existing patterns — no fill override
+    fillArmed = false;
+    // Quietly add ghost notes to current pattern in-place
+    injectGhostDust(kickPattern, 0.30);
+    injectGhostDust(hatPattern,  0.45);
+    return;
+  }
+
+  fillArmed = true;
+  // Higher complexity = bigger, more dramatic fill types
+  if(complexity < 0.45){
+    fillType = 'ghost'; // soft ghost scatter
+  } else if(complexity < 0.65){
+    fillType = r < 0.5 ? 'hat-build' : 'snare-roll';
+  } else if(complexity < 0.82){
+    fillType = r < 0.33 ? 'cascade' : r < 0.66 ? 'stutter' : 'tom-roll';
+  } else {
+    // Max chaos: everything at once
+    fillType = r < 0.4 ? 'flam-burst' : r < 0.7 ? 'cascade' : 'tom-roll';
+  }
+}
+
+// Light ghost dusting — modifies pattern in place, no full override
+function injectGhostDust(pattern, chance){
+  if(!pattern) return;
+  for(let i=0;i<pattern.length;i++){
+    if(!pattern[i] && Math.random() < chance * xyGhostDensity){
+      pattern[i] = [ghost()];
+    } else if(pattern[i] && Math.random() < 0.20 * xyGhostDensity){
+      pattern[i] = [...pattern[i], ghost(0.5)];
+    }
+  }
+}
+
+// Apply the armed fill — called when barCount increments to phrase end
+// Returns override patterns (null = use normal pattern)
+function buildFillPatterns(){
+  if(!fillArmed) return null;
+  fillArmed = false;
+  const fills = {};
+  switch(fillType){
+    case 'ghost':
+      // Soft scatter: clone + dust
+      fills.kick = [...kickPattern]; injectGhostDust(fills.kick, 0.60);
+      fills.hat  = [...hatPattern];  injectGhostDust(fills.hat, 0.70);
+      fills.snare= genSnareFill_Roll();
+      break;
+    case 'hat-build':
+      fills.hat = xyFillRate > 0.55 ? genHatFill_BuildExplode() : genHatFill_Cascade();
+      break;
+    case 'snare-roll':
+      fills.snare = genSnareFill_Roll();
+      fills.hat   = genHatFill_Cascade();
+      break;
+    case 'cascade':
+      fills.kick  = genKickFill_CascadeDown();
+      fills.hat   = genHatFill_Cascade();
+      fills.snare = genSnareFill_Roll();
+      fills.tom   = genTomFill_Roll();
+      break;
+    case 'stutter':
+      fills.kick  = genKickFill_Stutter();
+      fills.hat   = genHatFill_BuildExplode();
+      break;
+    case 'tom-roll':
+      fills.tom   = genTomFill_Roll();
+      fills.snare = genSnareFill_Roll();
+      fills.kick  = [...kickPattern]; injectGhostDust(fills.kick, 0.40);
+      break;
+    case 'flam-burst':
+      fills.snare = genSnareFill_FlamBurst();
+      fills.kick  = genKickFill_CascadeDown();
+      fills.hat   = genHatFill_BuildExplode();
+      fills.tom   = genTomFill_Roll();
+      break;
+  }
+  return fills;
+}
+
+// Active fill override patterns (null = normal patterns this bar)
+let activeFillPatterns = null;
+
+// Called on step wrap (currentStep rolls to 0)
+function onBarStart(){
+  barCount++;
+  phraseBar = (phraseBar + 1) % PHRASE_LEN;
+
+  // Retire fill from previous bar
+  activeFillPatterns = null;
+
+  // ── LEAD HARMONIC MOVEMENT
+  // Advance the lead harmony phrase counter each bar.
+  // Short step counts (≤6) → 2-bar phrase. Longer → 4-bar phrase.
+  leadHarmonyPhrase = STEPS <= 6 ? 2 : 4;
+  leadHarmonyBar = (leadHarmonyBar + 1) % leadHarmonyPhrase;
+  leadHarmonyPos = leadHarmonyBar;
+
+  // Pick a new harmonic move at the start of each phrase cycle
+  if(leadHarmonyBar === 0) pickHarmMove();
+
+  // Compute root offset for this phrase position and regenerate lead pattern
+  leadRootOffset = getLeadRootOffset(leadHarmonyPos, leadHarmonyPhrase);
+  leadPattern = genLead();
+
+  // Refresh halftime patterns each bar so the groove breathes
+  if(halftimeActive){
+    if(Math.random() < 0.30) htHatPat   = genHalftimeHat();
+    if(Math.random() < 0.18) htKickPat  = genHalftimeKick();
+    if(Math.random() < 0.15) htSnarePat = genHalftimeSnare();
+  }
+
+  // Decide if we arm a fill for THIS bar based on phrase position
+  // Phrase bar 3 (4th bar): always arm if xyFillRate allows
+  // Phrase bar 1 (2nd bar): arm at half rate (every 8th bar effectively)
+  // Also arm on chaos spikes regardless of phrase position
+
+  let shouldArm = false;
+  if(phraseBar === PHRASE_LEN - 1){
+    // End of phrase: arm fill if xyFillRate > low threshold
+    shouldArm = xyFillRate > 0.18;
+  } else if(phraseBar === 1){
+    // Mid-phrase: arm only at higher complexity
+    shouldArm = xyFillRate > 0.55 && Math.random() < 0.45;
+  } else if(rhythmChaos > 0.65 && Math.random() < 0.30){
+    // Chaos spike: spontaneous fill
+    shouldArm = true;
+  }
+
+  if(shouldArm){
+    armFill();
+    // Build fill patterns immediately so they're ready for this bar's steps
+    activeFillPatterns = buildFillPatterns();
+  }
+}
+
+// Helper: get active pattern for a voice (halftime → fill override → normal)
+function getKickPat(){
+  if(halftimeActive) return activeFillPatterns && activeFillPatterns.kick ? activeFillPatterns.kick : htKickPat;
+  return activeFillPatterns && activeFillPatterns.kick  ? activeFillPatterns.kick  : kickPattern;
+}
+function getHatPat(){
+  if(halftimeActive) return activeFillPatterns && activeFillPatterns.hat  ? activeFillPatterns.hat  : htHatPat;
+  return activeFillPatterns && activeFillPatterns.hat   ? activeFillPatterns.hat   : hatPattern;
+}
+function getSnarePat(){
+  if(halftimeActive) return activeFillPatterns && activeFillPatterns.snare ? activeFillPatterns.snare : htSnarePat;
+  return activeFillPatterns && activeFillPatterns.snare ? activeFillPatterns.snare : snarePattern;
+}
+function getTomPat(){
+  if(halftimeActive) return activeFillPatterns && activeFillPatterns.tom   ? activeFillPatterns.tom   : htTomPat;
+  return activeFillPatterns && activeFillPatterns.tom   ? activeFillPatterns.tom   : tomPattern;
+}
+
+// ════════════════════════════════════════════════════════
+// BASS / LEAD PATTERN GENERATORS
+// ════════════════════════════════════════════════════════
+
+// ════════════════════════════════════════════════════════
+// LEAD HARMONIC ENGINE
+// The lead moves through a short phrase cycle: tonic → tension → resolution.
+// Phrase length = 2 bars for short step counts (≤6), 4 bars for longer.
+// Each phrase position shifts the pool root up by a scale degree, giving
+// real melodic movement and cadential resolution.
+//
+// Phrase positions (4-bar):
+//   0 = home (root)
+//   1 = move up (scale degree II or III — departure)
+//   2 = tension (degree IV or V — away from home)
+//   3 = resolution (falls back toward root — degree VII or I)
+//
+// 2-bar version collapses to: 0=home, 1=tension+resolve
+// ════════════════════════════════════════════════════════
+
+let leadHarmonyBar  = 0;   // bar counter within the lead harmonic phrase
+let leadHarmonyPhrase = 4; // 2 or 4 depending on STEPS — set on meter change
+let leadHarmonyPos  = 0;   // current position in the phrase (0..3)
+let leadRootOffset  = 0;   // semitone offset from currentRootHz for lead pool root
+
+// Harmonic phrase tables — semitone offsets from root (within scale context)
+// Each entry is [departureOffset, tensionOffset, resolutionOffset]
+// Chosen to stay within the current scale's colour but create motion
+const HARM_MOVES = [
+  [2, 5, 0],   // up a step, up to 4th, back home
+  [2, 7, 0],   // up a step, up to 5th, back home
+  [3, 7, 0],   // minor 3rd, 5th, home
+  [5, 10, 2],  // 4th, 7th, step — doesn't resolve fully (adds tension)
+  [3, 5, 0],   // minor 3rd, 4th, home
+  [2, 4, 0],   // step, major 3rd, home
+];
+let currentHarmMove = HARM_MOVES[0];
+
+function pickHarmMove(){
+  currentHarmMove = pick(HARM_MOVES);
+}
+
+function getLeadRootOffset(phrasePos, phraseLen){
+  if(phraseLen <= 2){
+    // 2-bar: 0=home, 1=tension then resolve (blend tension+resolution offsets)
+    return phrasePos === 0 ? 0 : currentHarmMove[1]; // tension on bar 1, resolves next bar 0
+  }
+  // 4-bar: home → depart → tension → resolve
+  switch(phrasePos % 4){
+    case 0: return 0;                        // home
+    case 1: return currentHarmMove[0];       // departure
+    case 2: return currentHarmMove[1];       // tension
+    case 3: return currentHarmMove[2];       // resolution
+  }
+  return 0;
+}
+
+function genLead(){
+  // Build pool from shifted root so lead melody has harmonic movement
+  const shiftedRoot = semiShift(currentRootHz, leadRootOffset);
+  const pool = buildPool(shiftedRoot, leadOctave, currentIntervals);
+  const deg = i => pool[Math.min(i, pool.length-1)];
+  const p = new Array(LEAD_STEPS).fill(null);
+
+  // Resolution bar (phrasePos===0 or last of phrase): land on root strongly
+  const isResolution = leadHarmonyPos === 0;
+  // Tension bar: more active notes, wider leaps
+  const isTension = leadHarmonyPos === (leadHarmonyPhrase === 2 ? 1 : 2);
+
+  for(let i = 0; i < LEAD_STEPS; i++){
+    const density = isTension ? 0.42 : isResolution ? 0.22 : 0.30;
+    if(Math.random() < density) p[i] = deg(Math.floor(Math.random() * pool.length));
+  }
+
+  // Anchor: beat 1 always plays. Resolution = root. Tension = higher degree.
+  p[0] = isResolution ? deg(0) : isTension ? deg(Math.min(4, pool.length-1)) : deg(Math.floor(pool.length * 0.2));
+
+  // Midpoint anchor
+  if(LEAD_STEPS > 2){
+    const mid = Math.floor(LEAD_STEPS / 2);
+    p[mid] = isTension
+      ? deg(Math.min(pool.length-1, Math.floor(pool.length * 0.65)))
+      : deg(Math.floor(pool.length * 0.35));
+  }
+
+  // Resolution: add a step near the end that falls to root — cadential landing
+  if(isResolution && LEAD_STEPS > 3){
+    p[LEAD_STEPS - 1] = deg(0);
+    if(LEAD_STEPS > 4) p[LEAD_STEPS - 2] = deg(1); // leading tone
+  }
+
+  return p;
+}
+
+function genBass(){
+  // Bass uses same harmonic root offset as lead — keeps them melodically linked.
+  // Constrained to lower scale degrees (first 4) so it grounds the lead rather than competing.
+  const shiftedRoot = semiShift(currentRootHz, leadRootOffset);
+  const pool = buildPool(shiftedRoot, bassOctave, currentIntervals);
+  // Only use the lower half of the pool for bass — keeps it below lead
+  const bassPool = pool.slice(0, Math.max(4, Math.floor(pool.length * 0.55)));
+  const p = new Array(STEPS).fill(null);
+  // Align bass hits with kick hits — rhythmic lock
+  kickPattern.forEach((v,i) => {
+    if(i < STEPS && v && v.some(e => e && e.vel > 0.5))
+      p[i] = bassPool[Math.floor(Math.random() * Math.min(3, bassPool.length))];
+  });
+  // Sparse additional bass notes — only root and 5th flavours
+  for(let i = 0; i < STEPS; i++){
+    if(!p[i] && Math.random() < 0.20)
+      p[i] = bassPool[Math.floor(Math.random() * Math.min(5, bassPool.length))];
+  }
+  // Always land on root at bar end
+  p[STEPS-1] = bassPool[0];
+  return p;
+}
+// (genLead defined above in LEAD HARMONIC ENGINE section)
+
+// ════════════════════════════════════════════════════════
+// DRUM FIRES — punchier, shorter, dirtier
+// ════════════════════════════════════════════════════════
+
+function fireKick(t,freq,vel=1){
+  const osc=actx.createOscillator(),env=actx.createGain();
+  osc.type=kickType;
+  osc.frequency.setValueAtTime(freq*3.5,t);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(20,freq*0.55),t+0.04+vel*0.02);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(18,freq*0.28),t+0.08+vel*0.04);
+  const dec=kickDecay*(0.15+vel*0.85);
+  env.gain.setValueAtTime(0.001,t);env.gain.linearRampToValueAtTime(vel*1.25,t+0.002);
+  env.gain.exponentialRampToValueAtTime(0.001,t+dec);
+  osc.connect(env);env.connect(kickHP);osc.start(t);osc.stop(t+dec+0.04);
+  const cb=actx.createBuffer(1,Math.floor(actx.sampleRate*0.006),actx.sampleRate);
+  const cd=cb.getChannelData(0);for(let i=0;i<cd.length;i++)cd[i]=(Math.random()*2-1)*Math.exp(-i/(cd.length*0.25));
+  const cs=actx.createBufferSource();cs.buffer=cb;
+  const ce=actx.createGain();ce.gain.setValueAtTime(vel*0.5,t);ce.gain.exponentialRampToValueAtTime(0.001,t+0.012);
+  const ch=actx.createBiquadFilter();ch.type='highpass';ch.frequency.value=100;
+  cs.connect(ch);ch.connect(ce);ce.connect(kickHP);cs.start(t);cs.stop(t+0.018);
+}
+
+function fireTom(t,freq,vel=1){
+  const osc=actx.createOscillator(),env=actx.createGain();
+  osc.type=tomType;
+  osc.frequency.setValueAtTime(freq*2.2,t);osc.frequency.exponentialRampToValueAtTime(Math.max(40,freq*0.75),t+0.018+vel*0.020);
+  const dec=tomDecay*(0.18+vel*0.82);
+  env.gain.setValueAtTime(0.001,t);env.gain.linearRampToValueAtTime(vel*0.90,t+0.002);
+  env.gain.exponentialRampToValueAtTime(0.001,t+dec);
+  osc.connect(env);env.connect(tomEQ);osc.start(t);osc.stop(t+dec+0.03);
+}
+
+function fireHat(t,vel=1){
+  const sr=actx.sampleRate;
+  const bl=Math.floor(sr*0.08),buf=actx.createBuffer(1,bl,sr);
+  const d=buf.getChannelData(0);for(let i=0;i<bl;i++)d[i]=Math.random()*2-1;
+  const src=actx.createBufferSource();src.buffer=buf;
+  const env=actx.createGain();const dec=hatDecay*(0.10+vel*0.90);
+  env.gain.setValueAtTime(vel*0.65,t);env.gain.exponentialRampToValueAtTime(0.001,t+dec);
+  src.connect(env);env.connect(hatHP);src.start(t);src.stop(t+dec+0.015);
+}
+
+function fireSnare(t,vel=1){
+  const sr=actx.sampleRate;
+  const dec=snareDecay*(0.20+vel*0.80);
+  const bodyEnv=actx.createGain();bodyEnv.connect(snareHP);
+  const o1=actx.createOscillator();o1.type='triangle';o1.frequency.setValueAtTime(185,t);o1.frequency.exponentialRampToValueAtTime(90,t+0.04);
+  const o2=actx.createOscillator();o2.type='sine';   o2.frequency.setValueAtTime(320,t);o2.frequency.exponentialRampToValueAtTime(140,t+0.025);
+  const o2g=actx.createGain();o2g.gain.value=0.55;
+  o1.connect(bodyEnv);o2.connect(o2g);o2g.connect(bodyEnv);
+  bodyEnv.gain.setValueAtTime(0,t);bodyEnv.gain.linearRampToValueAtTime(vel*0.80,t+0.002);bodyEnv.gain.exponentialRampToValueAtTime(0.001,t+dec*0.65);
+  o1.start(t);o1.stop(t+dec+0.04);o2.start(t);o2.stop(t+dec+0.04);
+  const nLen=Math.floor(sr*0.22);
+  const nBuf=actx.createBuffer(1,nLen,sr);
+  const nd=nBuf.getChannelData(0);
+  for(let i=0;i<nLen;i++) nd[i]=Math.random()*2-1;
+  const ns=actx.createBufferSource();ns.buffer=nBuf;
+  const nbp=actx.createBiquadFilter();nbp.type='bandpass';nbp.frequency.value=3800;nbp.Q.value=0.8;
+  const nbp2=actx.createBiquadFilter();nbp2.type='peaking';nbp2.frequency.value=7200;nbp2.Q.value=2.0;nbp2.gain.value=6;
+  const noiseEnv=actx.createGain();
+  noiseEnv.gain.setValueAtTime(vel*0.90,t);
+  noiseEnv.gain.exponentialRampToValueAtTime(vel*0.30,t+0.012);
+  noiseEnv.gain.exponentialRampToValueAtTime(0.001,t+dec);
+  ns.connect(nbp);nbp.connect(nbp2);nbp2.connect(noiseEnv);noiseEnv.connect(snareHP);
+  ns.start(t);ns.stop(t+dec+0.04);
+}
+
+// ════════════════════════════════════════════════════════
+// BASS VOICES — Osees-style: mud, fuzz, grit
+// ════════════════════════════════════════════════════════
+
+function playBass(t,freq){
+  if(!bassActive||!bassGain)return;
+  freq=Math.max(28,Math.min(180,centsShift(freq,microtuneOffset)));
+  const env=actx.createGain();env.connect(bassGain);
+
+  if(bassVoice==='MUD SAW'){
+    const o1=actx.createOscillator();o1.type='sawtooth';o1.frequency.value=freq;
+    const o2=actx.createOscillator();o2.type='sawtooth';o2.frequency.value=centsShift(freq,22);
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=210;lp.Q.value=2.5;
+    o1.connect(lp);o2.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.55,t+0.006);env.gain.exponentialRampToValueAtTime(0.001,t+bassDecay);
+    o1.start(t);o1.stop(t+bassDecay+0.05);o2.start(t);o2.stop(t+bassDecay+0.05);
+  }else if(bassVoice==='FUZZ BASS'){
+    const o=actx.createOscillator();o.type='square';o.frequency.value=freq;
+    const ws=actx.createWaveShaper();ws.curve=makeFuzzSquare(10);
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;lp.Q.value=3.5;
+    o.connect(ws);ws.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.42,t+0.005);env.gain.exponentialRampToValueAtTime(0.001,t+bassDecay);
+    o.start(t);o.stop(t+bassDecay+0.05);
+  }else if(bassVoice==='SYNTH SUB'){
+    const sub=actx.createOscillator();sub.type='sine';sub.frequency.value=freq;
+    const oct=actx.createOscillator();oct.type='square';oct.frequency.value=freq*2;
+    const og=actx.createGain();og.gain.value=0.28;
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=180;lp.Q.value=1.5;
+    sub.connect(lp);oct.connect(og);og.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.72,t+0.008);env.gain.exponentialRampToValueAtTime(0.001,t+bassDecay);
+    sub.start(t);sub.stop(t+bassDecay+0.05);oct.start(t);oct.stop(t+bassDecay+0.05);
+  }else if(bassVoice==='GROWL'){
+    const car=actx.createOscillator();car.type='sawtooth';car.frequency.value=freq;
+    const mod=actx.createOscillator();mod.type='sine';mod.frequency.value=freq*0.5;
+    const mg=actx.createGain();mg.gain.setValueAtTime(freq*0.6,t);mg.gain.exponentialRampToValueAtTime(freq*0.04,t+bassDecay*0.5);
+    mod.connect(mg);mg.connect(car.frequency);
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=240;lp.Q.value=2;
+    car.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.50,t+0.007);env.gain.exponentialRampToValueAtTime(0.001,t+bassDecay);
+    car.start(t);car.stop(t+bassDecay+0.05);mod.start(t);mod.stop(t+bassDecay+0.05);
+  }else if(bassVoice==='RUBBER'){
+    const o=actx.createOscillator();o.type='triangle';o.frequency.value=freq;
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=170;lp.Q.value=0.6;
+    o.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.75,t+0.035);env.gain.linearRampToValueAtTime(0.50,t+bassDecay*0.5);env.gain.exponentialRampToValueAtTime(0.001,t+bassDecay);
+    o.start(t);o.stop(t+bassDecay+0.06);
+  }else if(bassVoice==='PICK BASS'){
+    const o=actx.createOscillator();o.type='triangle';
+    o.frequency.setValueAtTime(freq*1.8,t);o.frequency.exponentialRampToValueAtTime(freq,t+0.020);
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=220;lp.Q.value=1.5;
+    o.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.92,t+0.003);env.gain.exponentialRampToValueAtTime(0.001,t+bassDecay*0.55);
+    o.start(t);o.stop(t+bassDecay+0.04);
+  }else if(bassVoice==='SUB SINE'){
+    const o=actx.createOscillator();o.type='sine';o.frequency.value=freq;o.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.95,t+0.012);env.gain.exponentialRampToValueAtTime(0.001,t+bassDecay);
+    o.start(t);o.stop(t+bassDecay+0.06);
+  }else if(bassVoice==='SLAP'){
+    const o=actx.createOscillator();o.type='triangle';o.frequency.setValueAtTime(freq*2.5,t);o.frequency.exponentialRampToValueAtTime(freq,t+0.010);
+    const pop=actx.createOscillator();pop.type='square';pop.frequency.value=freq*1.5;
+    const pg=actx.createGain();pg.gain.setValueAtTime(0.5,t);pg.gain.exponentialRampToValueAtTime(0.001,t+0.012);
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=230;lp.Q.value=1.2;
+    o.connect(lp);pop.connect(pg);pg.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.88,t+0.002);env.gain.exponentialRampToValueAtTime(0.001,t+bassDecay*0.45);
+    o.start(t);o.stop(t+bassDecay+0.04);pop.start(t);pop.stop(t+0.018);
+  }else{
+    const o=actx.createOscillator();o.type='sawtooth';o.frequency.value=freq;
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=200;lp.Q.value=2;
+    o.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.50,t+0.007);env.gain.exponentialRampToValueAtTime(0.001,t+bassDecay);
+    o.start(t);o.stop(t+bassDecay+0.05);
+  }
+}
+
+// ════════════════════════════════════════════════════════
+// LEAD VOICES — Osees-style: screaming, trashy, noise
+// ════════════════════════════════════════════════════════
+
+function playLead(t,freq){
+  if(!leadActive||!leadGain)return;
+  freq=Math.max(380,Math.min(2800,centsShift(freq,microtuneOffset*1.5)));
+  const env=actx.createGain();env.connect(leadGain);
+
+  if(leadVoice==='SCREAM SAW'){
+    const o1=actx.createOscillator();o1.type='sawtooth';o1.frequency.value=freq;
+    const o2=actx.createOscillator();o2.type='sawtooth';o2.frequency.value=centsShift(freq,28);
+    const g2=actx.createGain();g2.gain.value=0.65;
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(actx.sampleRate/2,freq*3.8);lp.Q.value=2.5;
+    o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.70,t+0.005);env.gain.exponentialRampToValueAtTime(0.001,t+leadDecay);
+    o1.start(t);o1.stop(t+leadDecay+0.05);o2.start(t);o2.stop(t+leadDecay+0.05);
+  }else if(leadVoice==='ACID LEAD'){
+    const o=actx.createOscillator();o.type='sawtooth';o.frequency.value=freq;
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.Q.value=12;
+    lp.frequency.setValueAtTime(Math.min(actx.sampleRate/2,freq*6),t);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(500,freq*1.1),t+leadDecay*0.55);
+    o.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.62,t+0.004);env.gain.exponentialRampToValueAtTime(0.001,t+leadDecay);
+    o.start(t);o.stop(t+leadDecay+0.05);
+  }else if(leadVoice==='MICRO SAW'){
+    [freq,centsShift(freq,18),centsShift(freq,55)].forEach((f,i)=>{
+      const o=actx.createOscillator();o.type='sawtooth';o.frequency.value=f;
+      const g=actx.createGain();g.gain.value=i===0?0.32:0.20;
+      const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(actx.sampleRate/2,f*3.5);lp.Q.value=1.8;
+      o.connect(lp);lp.connect(g);g.connect(env);o.start(t);o.stop(t+leadDecay+0.05);
+    });
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.90,t+0.005);env.gain.exponentialRampToValueAtTime(0.001,t+leadDecay);
+  }else if(leadVoice==='SCORCH FM'){
+    const car=actx.createOscillator();car.type='sine';car.frequency.value=freq;
+    const mod=actx.createOscillator();mod.type='sine';mod.frequency.value=freq*3.14;
+    const mg=actx.createGain();mg.gain.setValueAtTime(freq*4.0,t);mg.gain.exponentialRampToValueAtTime(freq*0.12,t+leadDecay*0.4);
+    mod.connect(mg);mg.connect(car.frequency);car.connect(env);
+    env.gain.setValueAtTime(0.88,t);env.gain.exponentialRampToValueAtTime(0.001,t+leadDecay*1.2);
+    car.start(t);car.stop(t+leadDecay*1.3);mod.start(t);mod.stop(t+leadDecay*1.3);
+  }else if(leadVoice==='BROKEN BELL'){
+    const car=actx.createOscillator();car.type='sine';car.frequency.value=freq;
+    const mod=actx.createOscillator();mod.type='sine';mod.frequency.value=freq*2.756;
+    const mg=actx.createGain();mg.gain.setValueAtTime(freq*2.8,t);mg.gain.exponentialRampToValueAtTime(freq*0.06,t+leadDecay*0.55);
+    mod.connect(mg);mg.connect(car.frequency);car.connect(env);
+    env.gain.setValueAtTime(0.78,t);env.gain.exponentialRampToValueAtTime(0.001,t+leadDecay*1.1);
+    car.start(t);car.stop(t+leadDecay*1.2);mod.start(t);mod.stop(t+leadDecay*1.2);
+  }else if(leadVoice==='PHASED LEAD'){
+    const o1=actx.createOscillator();o1.type='sawtooth';o1.frequency.value=freq;
+    const o2=actx.createOscillator();o2.type='sawtooth';o2.frequency.value=centsShift(freq,5);
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(actx.sampleRate/2,freq*3.0);lp.Q.value=2;
+    o1.connect(lp);o2.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.50,t+0.016);env.gain.exponentialRampToValueAtTime(0.001,t+leadDecay);
+    o1.start(t);o1.stop(t+leadDecay+0.05);o2.start(t);o2.stop(t+leadDecay+0.05);
+  }else if(leadVoice==='STAB'){
+    const o=actx.createOscillator();o.type='square';o.frequency.value=freq;
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(actx.sampleRate/2,freq*3.2);lp.Q.value=2;
+    o.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.80,t+0.002);env.gain.exponentialRampToValueAtTime(0.001,t+0.07);
+    o.start(t);o.stop(t+0.10);
+  }else if(leadVoice==='CLAVINET'){
+    const o=actx.createOscillator();o.type='square';o.frequency.value=freq;
+    const bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=freq*1.9;bp.Q.value=5;
+    o.connect(bp);bp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.72,t+0.002);env.gain.exponentialRampToValueAtTime(0.001,t+leadDecay*0.60);
+    o.start(t);o.stop(t+leadDecay+0.04);
+  }else{
+    const o=actx.createOscillator();o.type='sawtooth';o.frequency.value=freq;
+    const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(actx.sampleRate/2,freq*3.5);lp.Q.value=2;
+    o.connect(lp);lp.connect(env);
+    env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.60,t+0.005);env.gain.exponentialRampToValueAtTime(0.001,t+leadDecay);
+    o.start(t);o.stop(t+leadDecay+0.05);
+  }
+}
+
+// ════════════════════════════════════════════════════════
+// SCHEDULER
+// ════════════════════════════════════════════════════════
+
+function scheduleStep(s,t,sd){
+  // Bar wrap: fire onBarStart on step 0
+  if(s === 0) onBarStart();
+
+  const ap=0.06,dp=0.08;
+
+  // Retrieve active patterns (fill override or normal)
+  const kPat = getKickPat();
+  const hPat = getHatPat();
+  const sPat = getSnarePat();
+  const tPat = getTomPat();
+
+  function fireSlot(evts,fn,baseFreq){
+    if(!evts){if(Math.random()<ap*0.3)fn(t+Math.random()*sd*0.4,baseFreq,0.08+Math.random()*0.10);return;}
+    evts.forEach(ev=>{if(!ev)return;const ig=ev.role==='ghost';if(ig&&Math.random()>0.65)return;if(Math.random()<dp*(ig?1.4:0.5))return;fn(t+ev.offset*sd,baseFreq||1,ev.vel);});
+  }
+
+  if(drumsPlaying){
+    fireSlot(kPat[s],(tt,f,v)=>fireKick(tt,f,v),kickFreq);
+    fireSlot(tPat[s],(tt,f,v)=>fireTom(tt,f,v),tomFreq);
+    fireSlot(sPat[s],(tt,f,v)=>fireSnare(tt,v),1);
+    const hs=hPat[s];
+    if(!hs){if(Math.random()<ap*0.18)fireHat(t+Math.random()*sd*0.4,0.07+Math.random()*0.09);}
+    else hs.forEach(ev=>{if(!ev)return;const ig=ev.role==='ghost';if(ig&&Math.random()>0.65)return;if(Math.random()<dp*(ig?1.3:0.4))return;fireHat(t+ev.offset*sd,ev.vel);});
+  }
+  if(bassActive&&bassPlayingActive&&s<bassPattern.length&&bassPattern[s]!=null)playBass(t,bassPattern[s]);
+  if(leadActive&&leadPlayingActive&&leadPattern[leadStepCounter]!=null)playLead(t,leadPattern[leadStepCounter]);
+  leadStepCounter=(leadStepCounter+1)%LEAD_STEPS;
+}
+
+const LOOKAHEAD=0.25, SCHED_INTERVAL=28;
+function schedule(){
+  if(!isPlaying)return;
+  const sd=60/(BPM*4);
+  while(nextNoteTime<actx.currentTime+LOOKAHEAD){
+    scheduleStep(currentStep,nextNoteTime,sd);
+    currentStep=(currentStep+1)%timeSig;
+    nextNoteTime+=sd;
+  }
+  scheduleTimer=setTimeout(schedule,SCHED_INTERVAL);
+}
+function startPlay(){
+  if(actx.state==='suspended')actx.resume();
+  isPlaying=true;currentStep=0;nextNoteTime=actx.currentTime+0.06;leadStepCounter=0;
+  schedule();
+}
+
+// ════════════════════════════════════════════════════════
+// AUTONOMOUS EVOLUTION ENGINE
+// ════════════════════════════════════════════════════════
+
+function evolveScale(){
+  const sk=Object.keys(SCALES),rk=Object.keys(ROOTS);
+  const sK=pick(sk),rK=pick(rk);
+  currentScaleName=sK;currentIntervals=SCALES[sK];
+  currentRootHz=ROOTS[rK][0];currentRootName=rK;
+  microtuneOffset=pick([0,0,0,-15,15]); // reset to stable value on scale change
+  kickFreq=Math.max(38,Math.min(90,semiShift(ROOTS[rK][0],currentIntervals[0])));
+  kickDecay=0.18+rnd(0,0.28);kickType=Math.random()<0.80?'sine':'triangle';
+  const ti=Math.floor(Math.random()*3)+1;
+  const ts=currentIntervals[Math.min(ti,currentIntervals.length-1)];
+  tomFreq=Math.max(80,Math.min(220,semiShift(ROOTS[rK][1]||ROOTS[rK][0]*2,ts)));
+  tomDecay=0.10+rnd(0,0.18);tomType=Math.random()<0.6?'sine':'triangle';
+  bassPattern=genBass();
+  leadHarmonyBar=0; leadHarmonyPos=0; leadRootOffset=0; pickHarmMove();
+  leadPattern=genLead();
+  updateHUD();
+  setTimeout(evolveScale, SCALE_CHANGE_MS + rnd(-4000,4000));
+}
+
+function evolveMeter(){
+  const pool = currentMeterPool || STEP_POOL_MID;
+  const n = pick(pool);
+  timeSig=n;STEPS=n;LEAD_STEPS=n;
+  currentStep=currentStep%n;leadStepCounter=leadStepCounter%n;
+  phraseBar=0; // reset phrase on meter change
+  const bassPool=buildPool(currentRootHz,bassOctave,currentIntervals);
+  const newBass=new Array(n).fill(null);
+  for(let i=0;i<n;i++)newBass[i]=bassPattern[i%bassPattern.length];
+  if(bassPool.length>0)newBass[n-1]=bassPool[0];
+  bassPattern=newBass;
+  const leadPool=buildPool(currentRootHz,leadOctave,currentIntervals);
+  const newLead=new Array(n).fill(null);
+  for(let i=0;i<n;i++)newLead[i]=leadPattern[i%leadPattern.length];
+  if(leadPool.length>0)newLead[n-1]=leadPool[0];
+  leadPattern=newLead;
+  kickPattern=genKick();tomPattern=genTom();hatPattern=genHat();snarePattern=genSnare();
+  leadHarmonyBar=0; leadHarmonyPos=0; leadRootOffset=0; pickHarmMove();
+  buildStepBar();updateHUD();
+  setTimeout(evolveMeter, METER_CHANGE_MS + rnd(-3000,3000));
+}
+
+function evolveVoices(){
+  bassVoice=pick(BASS_VOICES);
+  leadVoice=pick(LEAD_VOICES);
+  bassDecay=rnd(0.22,0.55);
+  leadDecay=rnd(0.14,0.42);
+  bassOctave=Math.random()<0.75?0:1;
+  leadOctave=2+Math.floor(Math.random()*2);
+  updateHUD();
+  setTimeout(evolveVoices, VOICE_CHANGE_MS + rnd(-4000,4000));
+}
+
+function evolvePatterns(){
+  function mutate(pat,pool){
+    if(!pat||!pool||pool.length===0)return pat;
+    const newPat=[...pat];
+    const numMuts=1+Math.floor(Math.random()*3)+(rhythmChaos>0.5?1:0);
+    for(let m=0;m<numMuts;m++){
+      const idx=Math.floor(Math.random()*newPat.length);
+      if(Math.random()<0.30)newPat[idx]=null;
+      else newPat[idx]=pool[Math.floor(Math.random()*pool.length)];
+    }
+    return newPat;
+  }
+  const shiftedRoot = semiShift(currentRootHz, leadRootOffset);
+  const fullLeadPool = buildPool(shiftedRoot, leadOctave, currentIntervals);
+  const fullBassPool = buildPool(shiftedRoot, bassOctave, currentIntervals)
+                         .slice(0, Math.max(4, Math.floor(fullLeadPool.length * 0.55)));
+  bassPattern=mutate(bassPattern, fullBassPool);
+  leadPattern=mutate(leadPattern, fullLeadPool);
+  setTimeout(evolvePatterns, PATTERN_MUTATE_MS + rnd(-1000,1000));
+}
+
+function evolveDrums(){
+  const r = Math.random();
+  if(r < 0.30)       kickPattern  = genKick();
+  else if(r < 0.55)  hatPattern   = genHat();
+  else if(r < 0.72)  snarePattern = genSnare();
+  else if(r < 0.88)  tomPattern   = genTom();
+  else { kickPattern=genKick(); hatPattern=genHat(); snarePattern=genSnare(); tomPattern=genTom(); }
+
+  if(Math.random() < 0.35){
+    kickFreq  = Math.max(38, Math.min(90, semiShift(currentRootHz, currentIntervals[0])));
+    const ti  = Math.floor(Math.random()*3)+1;
+    const ts  = currentIntervals[Math.min(ti, currentIntervals.length-1)];
+    tomFreq   = Math.max(80, Math.min(220, semiShift(currentRootHz*2, ts)));
+    kickDecay = 0.16 + rnd(0,0.24);
+    tomDecay  = 0.09 + rnd(0,0.15);
+    hatDecay  = 0.025 + rnd(0,0.030);
+    snareDecay= 0.14 + rnd(0,0.10);
+    kickType  = Math.random()<0.80?'sine':'triangle';
+  }
+
+  setTimeout(evolveDrums, PATTERN_MUTATE_MS * (0.5 + Math.random()*0.9) + rnd(-400,400));
+}
+
+// ════════════════════════════════════════════════════════
+// STEP BAR
+// ════════════════════════════════════════════════════════
+
+function buildStepBar(){
+  const bar=document.getElementById('step-bar');
+  bar.innerHTML='';
+  for(let i=0;i<timeSig;i++){
+    const d=document.createElement('div');d.className='step-pip';bar.appendChild(d);
+  }
+}
+const STEP_COLORS=['#ff2200','#ff4400','#ff6600','#ff8800','#ffaa00','#ffcc00','#ff2200','#ff4400','#ff6600','#ff8800','#ffaa00','#ffcc00','#ff0044','#ff2244'];
+function updateStepBar(){
+  const pips=document.getElementById('step-bar').children;
+  const active=currentStep%timeSig;
+  // Flash fill color amber/white when a fill is active
+  const fillActive = activeFillPatterns !== null;
+  for(let i=0;i<pips.length;i++){
+    if(i===active){
+      pips[i].style.background = fillActive ? '#ffffaa' : STEP_COLORS[i%STEP_COLORS.length];
+    } else {
+      pips[i].style.background = fillActive && i >= Math.max(0,STEPS-3) ? '#331100' : '#1a0500';
+    }
+  }
+}
+setInterval(()=>{if(isPlaying){updateStepBar();updateHUDLive();}},40);
+
+// ════════════════════════════════════════════════════════
+// HUD
+// ════════════════════════════════════════════════════════
+
+function updateHUD(){
+  document.getElementById('hud-scale').textContent=currentScaleName;
+  document.getElementById('hud-root').textContent=currentRootName;
+  document.getElementById('hud-steps').textContent=timeSig+' ST';
+  document.getElementById('hud-bass').textContent=bassVoice;
+  document.getElementById('hud-lead').textContent=leadVoice;
+}
+
+function updateHUDLive(){
+  const qx = xyX < 0.5 ? 'DARK' : 'SCORCH';
+  const qy = xyY < 0.5 ? 'TIGHT' : 'BRUTAL';
+  const meterLabel = (currentMeterPool===STEP_POOL_SIMPLE)?'SIMPLE'
+                   : (currentMeterPool===STEP_POOL_MID)?'ODD'
+                   : 'CHAOS';
+  // Show fill type if armed
+  const fillLabel = activeFillPatterns ? ` · ${fillType.toUpperCase()}` : '';
+  const htLabel   = halftimeActive ? ' · HALF' : '';
+  const harmLabels = leadHarmonyPhrase <= 2 ? ['HOME','TENS'] : ['HOME','DEPT','TENS','RESV'];
+  const harmLabel  = ` · ${harmLabels[leadHarmonyPos % harmLabels.length]}`;
+  document.getElementById('hud-fuzz').textContent = `MFF · ${qx}/${qy} · ${meterLabel}${htLabel}${harmLabel}${fillLabel}`;
+  document.getElementById('hud-steps').textContent = timeSig+' ST';
+}
+
+let hudTimer=null;
+function showHUD(){
+  document.getElementById('hud').classList.remove('hidden');
+  clearTimeout(hudTimer);
+  hudTimer=setTimeout(()=>document.getElementById('hud').classList.add('hidden'),HUD_HIDE_MS);
+}
+
+// ════════════════════════════════════════════════════════
+// CANVAS VISUALIZER — heat map / scorch aesthetic
+// ════════════════════════════════════════════════════════
+
+let W=0,H=0,animFrame=null;
+const FIRE=['#ff0000','#ff2200','#ff4400','#ff6600','#ff8800','#ffaa00','#ffcc00','#ffee00'];
+
+function getMirrors(px,py){
+  const cx=W/2,cy=H/2,dx=px-cx,dy=py-cy;
+  const dist=Math.sqrt(dx*dx+dy*dy),base=Math.atan2(dy,dx);
+  const folds=timeSig,nodes=[];
+  for(let i=0;i<folds;i++){
+    const a=base+i*(Math.PI*2/folds),m=(i%2===0)?1:-1,fa=a*m;
+    nodes.push({x:cx+Math.cos(fa)*dist,y:cy+Math.sin(fa)*dist});
+  }
+  return nodes;
+}
+
+function pxLine(ctx,x0,y0,x1,y1,col,alpha){
+  const dx=x1-x0,dy=y1-y0,d=Math.sqrt(dx*dx+dy*dy);if(d<1)return;
+  const steps=Math.max(2,Math.ceil(d/3));
+  ctx.fillStyle=col;ctx.globalAlpha=alpha;
+  for(let s=0;s<=steps;s++){const t=s/steps;ctx.fillRect(Math.round((x0+dx*t)/3)*3,Math.round((y0+dy*t)/3)*3,3,3);}
+  ctx.globalAlpha=1;
+}
+function pxDot(ctx,x,y,col,alpha,sz){
+  ctx.globalAlpha=alpha;ctx.fillStyle=col;const s=Math.max(3,Math.round(sz));
+  ctx.fillRect(Math.round(x/3)*3-s/2,Math.round(y/3)*3-s/2,s,s);ctx.globalAlpha=1;
+}
+
+function drawFrame(){
+  const canvas=document.getElementById('xy');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='rgba(5,2,0,0.28)';
+  ctx.fillRect(0,0,W,H);
+  ctx.globalAlpha=0.008;ctx.fillStyle='#ff4400';
+  for(let gy=0;gy<H;gy+=4)ctx.fillRect(0,gy,W,1);
+  ctx.globalAlpha=1;
+
+  if(xyTrail.length<1){animFrame=requestAnimationFrame(drawFrame);return;}
+
+  const nf=xyTrail.map(p=>getMirrors(p.x*W,(1-p.y)*H));
+
+  xyTrail.forEach((p,i)=>{
+    const ratio=i/xyTrail.length,col=FIRE[Math.floor(ratio*FIRE.length)],a=ratio*0.50+0.04;
+    const nodes=nf[i],n=nodes.length;
+    for(let j=0;j<n;j++)pxLine(ctx,nodes[j].x,nodes[j].y,nodes[(j+1)%n].x,nodes[(j+1)%n].y,col,a*0.72);
+    if(ratio>0.3&&n>=4)for(let j=0;j<n;j++)pxLine(ctx,nodes[j].x,nodes[j].y,nodes[(j+2)%n].x,nodes[(j+2)%n].y,FIRE[(Math.floor(ratio*FIRE.length)+2)%FIRE.length],a*0.32);
+    if(ratio>0.6&&n>=6)for(let j=0;j<n;j++)pxLine(ctx,nodes[j].x,nodes[j].y,nodes[(j+3)%n].x,nodes[(j+3)%n].y,FIRE[(Math.floor(ratio*FIRE.length)+4)%FIRE.length],a*0.16);
+  });
+  for(let i=1;i<nf.length;i++){
+    const ratio=i/nf.length,col=FIRE[Math.floor(ratio*FIRE.length)];
+    const prev=nf[i-1],curr=nf[i],n=Math.min(prev.length,curr.length);
+    for(let j=0;j<n;j++)pxLine(ctx,prev[j].x,prev[j].y,curr[j].x,curr[j].y,col,ratio*0.42+0.03);
+  }
+  xyTrail.forEach((p,i)=>{
+    const ratio=i/xyTrail.length,col=FIRE[Math.floor(ratio*FIRE.length)];
+    nf[i].forEach(node=>pxDot(ctx,node.x,node.y,col,ratio*0.70+0.06,ratio<0.8?4:6));
+  });
+  const head=nf[nf.length-1];
+  const curColIdx=Math.floor((xyX*0.5+xyY*0.5)*FIRE.length)%FIRE.length;
+  const curCol=FIRE[curColIdx];
+  head.forEach(node=>{
+    pxDot(ctx,node.x,node.y,'#fff',0.95,5);
+    pxDot(ctx,node.x,node.y,curCol,0.50,10);
+    ctx.globalAlpha=0.08;ctx.fillStyle=curCol;
+    ctx.fillRect(Math.round(node.x/3)*3-15,Math.round(node.y/3)*3-15,30,30);
+    ctx.globalAlpha=1;
+  });
+  const n=head.length;
+  for(let j=0;j<n;j++)pxLine(ctx,head[j].x,head[j].y,head[(j+1)%n].x,head[(j+1)%n].y,curCol,0.90);
+  for(let j=0;j<n;j++)pxLine(ctx,head[j].x,head[j].y,head[(j+2)%n].x,head[(j+2)%n].y,FIRE[(curColIdx+3)%FIRE.length],0.38);
+
+  animFrame=requestAnimationFrame(drawFrame);
+}
+
+function resizeCanvas(){
+  const c=document.getElementById('xy');
+  W=c.offsetWidth;H=c.offsetHeight;
+  c.width=W;c.height=H;
+  xyTrail=[];
+}
+
+// ════════════════════════════════════════════════════════
+// TOUCH RIPPLE
+// ════════════════════════════════════════════════════════
+
+function spawnRipple(x,y){
+  const el=document.createElement('div');
+  el.className='touch-ring';
+  el.style.left=x+'px';el.style.top=y+'px';
+  el.style.width='50px';el.style.height='50px';
+  el.style.borderColor=FIRE[Math.floor(Math.random()*FIRE.length)];
+  document.getElementById('main').appendChild(el);
+  setTimeout(()=>el.remove(),600);
+}
+
+// ════════════════════════════════════════════════════════
+// INPUT HANDLING
+// ════════════════════════════════════════════════════════
+
+function handleTouchStart(e){
+  e.preventDefault();
+  stopXYLoop();
+  xyLoop=[];
+  xyActive=true;
+  xyStillSince = Date.now(); // reset halftime timer on new touch
+  const t=e.touches[0];
+  handleMove(t.clientX,t.clientY);
+  spawnRipple(t.clientX,t.clientY);
+  showHUD();
+}
+function handleTouchMove(e){
+  e.preventDefault();if(!xyActive)return;
+  const t=e.touches[0];handleMove(t.clientX,t.clientY);
+}
+function handleTouchEnd(e){
+  e.preventDefault();
+  xyActive=false;
+  // If the recorded loop is tiny the user held still — pre-arm halftime timer
+  if(getLoopExtent() < 0.015) xyStillSince = Date.now() - HALFTIME_THRESH_MS - 10;
+  startXYLoop();
+}
+function handleMouseDown(e){
+  stopXYLoop();
+  xyLoop=[];
+  xyActive=true;
+  xyStillSince = Date.now(); // reset halftime timer on new touch
+  handleMove(e.clientX,e.clientY);
+  spawnRipple(e.clientX,e.clientY);
+  showHUD();
+}
+function handleMouseMove(e){if(!xyActive)return;handleMove(e.clientX,e.clientY);}
+function handleMouseUp(){
+  xyActive=false;
+  if(getLoopExtent() < 0.015) xyStillSince = Date.now() - HALFTIME_THRESH_MS - 10;
+  startXYLoop();
+}
+
+function handleMove(cx,cy){
+  const rect=document.getElementById('xy').getBoundingClientRect();
+  xyX=clamp((cx-rect.left)/rect.width,0,1);
+  xyY=clamp(1-(cy-rect.top)/rect.height,0,1);
+  if(xyLoop.length===0||Math.hypot(xyX-xyLoop[xyLoop.length-1].x,xyY-xyLoop[xyLoop.length-1].y)>0.005){
+    xyLoop.push({x:xyX,y:xyY});
+    if(xyLoop.length>200)xyLoop.shift();
+  }
+  xyTrail.push({x:xyX,y:xyY});
+  if(xyTrail.length>TRAIL_MAX)xyTrail.shift();
+  applyXY();
+}
+
+// ════════════════════════════════════════════════════════
+// INIT NOISE BACKGROUND
+// ════════════════════════════════════════════════════════
+
+function drawInitNoise(){
+  const c=document.getElementById('init-canvas');if(!c)return;
+  const ctx=c.getContext('2d');c.width=window.innerWidth;c.height=window.innerHeight;
+  const PX=6,cols=['#ff2200','#ff4400','#ff8800','#ffaa00','#050200','#050200','#050200','#0a0400','#0a0400','#150800'];
+  for(let x=0;x<c.width;x+=PX)for(let y=0;y<c.height;y+=PX){
+    if(Math.random()<0.07){ctx.fillStyle=pick(cols);ctx.fillRect(x,y,PX,PX);}
+  }
+  setTimeout(drawInitNoise,180);
+}
+drawInitNoise();
+
+// ════════════════════════════════════════════════════════
+// BOOT
+// ════════════════════════════════════════════════════════
+
+// BPM picker
+document.querySelectorAll('.bpm-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.bpm-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+document.getElementById('init-btn').addEventListener('click',()=>{
+  // Read selected BPM
+  const activeBpm = document.querySelector('.bpm-btn.active');
+  if(activeBpm) BPM = parseInt(activeBpm.dataset.bpm, 10);
+  document.getElementById('hud-bpm').textContent = BPM + ' BPM';
+  initAudio();
+
+  const sK='BAYATI',rK='D';
+  currentScaleName=sK;currentIntervals=SCALES[sK];
+  currentRootHz=ROOTS[rK][0];currentRootName=rK;
+
+  kickFreq=Math.max(38,Math.min(90,semiShift(ROOTS[rK][0],currentIntervals[0])));
+  tomFreq=Math.max(80,Math.min(220,semiShift(ROOTS[rK][1]||ROOTS[rK][0]*2,currentIntervals[2]||3)));
+
+  kickPattern=genKick();tomPattern=genTom();hatPattern=genHat();snarePattern=genSnare();
+  bassActive=true;bassPlayingActive=true;
+  leadActive=true;leadPlayingActive=true;
+  bassPattern=genBass();leadPattern=genLead();
+
+  document.getElementById('init').style.display='none';
+  document.getElementById('main').style.display='block';
+
+  resizeCanvas();
+  window.addEventListener('resize',resizeCanvas);
+
+  buildStepBar();updateHUD();
+
+  const xy=document.getElementById('xy');
+  xy.addEventListener('touchstart',handleTouchStart,{passive:false});
+  xy.addEventListener('touchmove',handleTouchMove,{passive:false});
+  xy.addEventListener('touchend',handleTouchEnd,{passive:false});
+  xy.addEventListener('mousedown',handleMouseDown);
+  xy.addEventListener('mousemove',handleMouseMove);
+  xy.addEventListener('mouseup',handleMouseUp);
+
+  xyLoop=[{x:0.3,y:0.6},{x:0.4,y:0.7},{x:0.5,y:0.65},{x:0.6,y:0.72},{x:0.65,y:0.60},{x:0.55,y:0.50},{x:0.45,y:0.55},{x:0.35,y:0.62},{x:0.3,y:0.6}];
+  xyX=0.5;xyY=0.65;
+  applyXY();
+  startXYLoop();
+
+  startPlay();
+  drawFrame();
+  showHUD();
+
+  setTimeout(evolveScale,  SCALE_CHANGE_MS);
+  setTimeout(evolveMeter,  METER_CHANGE_MS + 3000);
+  setTimeout(evolveVoices, VOICE_CHANGE_MS + 7000);
+  setTimeout(evolvePatterns, PATTERN_MUTATE_MS + 1200);
+  setTimeout(evolveDrums, PATTERN_MUTATE_MS * 0.7 + 2000);
+});
+</script>
+</body>
+</html>
