@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -10,105 +11,105 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 
 html,body{
-  background:#050505;
-  width:100%;height:100%;
-  overflow:hidden;
-  -webkit-tap-highlight-color:transparent;
-  touch-action:none;
-  -webkit-user-select:none;user-select:none;
-  font-family:'VT323',monospace;
+background:#050505;
+width:100%;height:100%;
+overflow:hidden;
+-webkit-tap-highlight-color:transparent;
+touch-action:none;
+-webkit-user-select:none;user-select:none;
+font-family:‘VT323’,monospace;
 }
 
 #init{
-  position:fixed;inset:0;z-index:100;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:#050505;gap:0;
+position:fixed;inset:0;z-index:100;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:#050505;gap:0;
 }
 #init-canvas{position:absolute;inset:0;opacity:0.15;}
 .init-wordmark{
-  position:relative;z-index:2;
-  font-size:clamp(64px,18vw,120px);
-  line-height:0.88;
-  letter-spacing:2px;
-  text-align:center;
-  background:linear-gradient(135deg,#ff2200 0%,#ff6600 30%,#ffcc00 55%,#ff0044 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  filter:drop-shadow(0 0 40px rgba(255,40,0,0.5));
+position:relative;z-index:2;
+font-size:clamp(64px,18vw,120px);
+line-height:0.88;
+letter-spacing:2px;
+text-align:center;
+background:linear-gradient(135deg,#ff2200 0%,#ff6600 30%,#ffcc00 55%,#ff0044 100%);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+filter:drop-shadow(0 0 40px rgba(255,40,0,0.5));
 }
 .init-sub{
-  position:relative;z-index:2;
-  font-family:'VT323',monospace;
-  font-size:14px;letter-spacing:6px;
-  color:#331100;margin-top:12px;margin-bottom:36px;
-  text-transform:uppercase;
+position:relative;z-index:2;
+font-family:‘VT323’,monospace;
+font-size:14px;letter-spacing:6px;
+color:#331100;margin-top:12px;margin-bottom:36px;
+text-transform:uppercase;
 }
 #init-btn{
-  position:relative;z-index:2;
-  background:transparent;
-  border:none;
-  color:#441100;
-  font-family:'VT323',monospace;
-  font-size:22px;letter-spacing:8px;
-  text-transform:uppercase;
-  cursor:pointer;
-  padding:14px 0;
-  width:200px;
-  text-align:center;
-  transition:color .15s;
-  outline:1px solid #1a0500;
+position:relative;z-index:2;
+background:transparent;
+border:none;
+color:#884422;
+font-family:‘VT323’,monospace;
+font-size:22px;letter-spacing:8px;
+text-transform:uppercase;
+cursor:pointer;
+padding:14px 0;
+width:200px;
+text-align:center;
+transition:color .15s;
+outline:1px solid #552211;
 }
 #init-btn:hover{color:#ff2200;outline-color:#ff2200;}
 #init-btn:active{transform:translate(1px,1px);}
 
 #bpm-select{
-  position:relative;z-index:2;
-  display:flex;gap:6px;margin-bottom:22px;
+position:relative;z-index:2;
+display:flex;gap:6px;margin-bottom:22px;
 }
 .bpm-btn{
-  background:transparent;
-  border:none;
-  outline:1px solid #1a0500;
-  color:#331100;
-  font-family:'VT323',monospace;
-  font-size:18px;letter-spacing:4px;
-  text-transform:uppercase;
-  cursor:pointer;
-  padding:8px 0;
-  width:64px;
-  text-align:center;
-  transition:color .12s, outline-color .12s;
+background:transparent;
+border:none;
+outline:1px solid #552211;
+color:#884422;
+font-family:‘VT323’,monospace;
+font-size:18px;letter-spacing:4px;
+text-transform:uppercase;
+cursor:pointer;
+padding:8px 0;
+width:56px;
+text-align:center;
+transition:color .12s, outline-color .12s;
 }
 .bpm-btn:hover{color:#ff4400;outline-color:#ff4400;}
 .bpm-btn.active{color:#ff2200;outline-color:#ff2200;}
 
 #main{
-  position:fixed;inset:0;
-  display:none;
+position:fixed;inset:0;
+display:none;
 }
 
 #xy{
-  position:absolute;inset:0;
-  width:100%;height:100%;
-  touch-action:none;
-  cursor:crosshair;
-  image-rendering:pixelated;
+position:absolute;inset:0;
+width:100%;height:100%;
+touch-action:none;
+cursor:crosshair;
+image-rendering:pixelated;
 }
 
 #hud{
-  position:absolute;inset:0;
-  pointer-events:none;
-  transition:opacity 1.2s ease;
+position:absolute;inset:0;
+pointer-events:none;
+transition:opacity 1.2s ease;
 }
 #hud.hidden{opacity:0;}
 
 .hud-corner{
-  position:absolute;
-  font-family:'VT323',monospace;
-  font-size:13px;
-  letter-spacing:3px;
-  color:rgba(255,80,0,0.25);
-  text-transform:uppercase;
-  line-height:1.4;
+position:absolute;
+font-family:‘VT323’,monospace;
+font-size:13px;
+letter-spacing:3px;
+color:rgba(255,80,0,0.25);
+text-transform:uppercase;
+line-height:1.4;
 }
 .hud-tl{top:12px;left:14px;}
 .hud-tr{top:12px;right:14px;text-align:right;}
@@ -116,46 +117,48 @@ html,body{
 .hud-br{bottom:16px;right:14px;text-align:right;}
 
 #step-bar{
-  position:absolute;top:0;left:0;right:0;height:3px;
-  display:flex;gap:1px;padding:0 1px;
+position:absolute;top:0;left:0;right:0;height:3px;
+display:flex;gap:1px;padding:0 1px;
 }
 .step-pip{flex:1;background:#0d0d0d;transition:background .04s;}
 .step-pip.on{background:#ff2200;}
 
 /* XY cursor crosshair lines */
 #xy-cursor{
-  position:absolute;inset:0;pointer-events:none;
-  overflow:hidden;
+position:absolute;inset:0;pointer-events:none;
+overflow:hidden;
 }
 #xy-hline,#xy-vline{
-  position:absolute;
-  background:rgba(255,60,0,0.12);
-  transition:none;
+position:absolute;
+background:rgba(255,60,0,0.12);
+transition:none;
 }
 #xy-hline{height:1px;left:0;right:0;}
 #xy-vline{width:1px;top:0;bottom:0;}
 
 .touch-ring{
-  position:absolute;
-  border-radius:50%;
-  border:2px solid rgba(255,60,0,0.6);
-  pointer-events:none;
-  animation:ring-out 0.5s ease-out forwards;
-  transform:translate(-50%,-50%) scale(0);
+position:absolute;
+border-radius:50%;
+border:2px solid rgba(255,60,0,0.6);
+pointer-events:none;
+animation:ring-out 0.5s ease-out forwards;
+transform:translate(-50%,-50%) scale(0);
 }
 @keyframes ring-out{
-  0%{transform:translate(-50%,-50%) scale(0);opacity:1;}
-  100%{transform:translate(-50%,-50%) scale(4);opacity:0;}
+0%{transform:translate(-50%,-50%) scale(0);opacity:1;}
+100%{transform:translate(-50%,-50%) scale(4);opacity:0;}
 }
 </style>
+
 </head>
 <body>
 
 <div id="init">
   <canvas id="init-canvas"></canvas>
-  <div class="init-wordmark">FRENCH<br>MATH</div>
+  <div class="init-wordmark">FOUL<br>MATH</div>
   <div class="init-sub">foul instrument</div>
   <div id="bpm-select">
+    <button class="bpm-btn" data-bpm="90">90</button>
     <button class="bpm-btn" data-bpm="100">100</button>
     <button class="bpm-btn active" data-bpm="110">110</button>
     <button class="bpm-btn" data-bpm="120">120</button>
@@ -174,25 +177,31 @@ html,body{
   <div id="hud">
     <div id="step-bar"></div>
 
-    <div class="hud-corner hud-tl">
-      <div id="hud-title">FRENCH MATH</div>
+```
+<div class="hud-corner hud-tl">
+  <div id="hud-title">FRENCH MATH</div>
+```
+
   <div id="hud-bpm">110 BPM</div>
     </div>
 
-    <div class="hud-corner hud-tr">
-      <div id="hud-scale">BAYATI</div>
-      <div id="hud-root">D</div>
-    </div>
+```
+<div class="hud-corner hud-tr">
+  <div id="hud-scale">BAYATI</div>
+  <div id="hud-root">D</div>
+</div>
 
-    <div class="hud-corner hud-bl">
-      <div id="hud-fuzz">MFF · SCORCH</div>
-      <div id="hud-steps">5 ST</div>
-    </div>
+<div class="hud-corner hud-bl">
+  <div id="hud-fuzz">MFF · SCORCH</div>
+  <div id="hud-steps">5 ST</div>
+</div>
 
-    <div class="hud-corner hud-br">
-      <div id="hud-bass">MUD SAW</div>
-      <div id="hud-lead">SCREAM SAW</div>
-    </div>
+<div class="hud-corner hud-br">
+  <div id="hud-bass">MUD SAW</div>
+  <div id="hud-lead">SCREAM SAW</div>
+</div>
+```
+
   </div>
 </div>
 
@@ -256,6 +265,11 @@ let mffToneLP, mffToneHP, mffResFilter, mffPost, mffWetGain;
 
 let bassGain, bassHP, bassLP, bassComp, bassLevel, bassDryOut, bassFXSend, bassODSend;
 let leadGain, leadHP, leadLP, leadComp, leadLevel, leadDryOut, leadFXSend, leadODSend;
+
+// Pre-allocated noise buffers — created once at initAudio, reused every hit
+let hatNoiseBuf = null;   // short white noise for hi-hat
+let snareNoiseBuf = null; // longer white noise for snare body
+let fuzzSquareCurve = null; // waveshaper curve for FUZZ BASS
 
 // ════════════════════════════════════════════════════════
 // PLAYBACK STATE
@@ -395,6 +409,16 @@ function makeFuzzSquare(gain){
 
 function initAudio(){
   actx = new (window.AudioContext||window.webkitAudioContext)();
+
+  // Pre-allocate shared noise buffers — reused by every hat/snare hit
+  // Avoids per-note buffer allocation which is the primary GC pressure source
+  const sr = actx.sampleRate;
+  hatNoiseBuf = actx.createBuffer(1, Math.floor(sr * 0.08), sr);
+  { const d = hatNoiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+  snareNoiseBuf = actx.createBuffer(1, Math.floor(sr * 0.22), sr);
+  { const d = snareNoiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+  // Pre-build fuzz curve used by FUZZ BASS voice
+  fuzzSquareCurve = makeFuzzSquare(10);
 
   outputLimiter = actx.createDynamicsCompressor();
   outputLimiter.threshold.value=-1;outputLimiter.knee.value=2;outputLimiter.ratio.value=20;
@@ -714,11 +738,9 @@ function applyXY(){
 let currentMeterPool = STEP_POOL_MID;
 
 function updateCursor(){
-  const hl = document.getElementById('xy-hline');
-  const vl = document.getElementById('xy-vline');
-  if(!hl||!vl)return;
-  hl.style.top = ((1-xyY)*100)+'%';
-  vl.style.left = (xyX*100)+'%';
+  if(!_elHline||!_elVline)return;
+  _elHline.style.top = ((1-xyY)*100)+'%';
+  _elVline.style.left = (xyX*100)+'%';
 }
 
 // ════════════════════════════════════════════════════════
@@ -1294,17 +1316,13 @@ function fireTom(t,freq,vel=1){
 }
 
 function fireHat(t,vel=1){
-  const sr=actx.sampleRate;
-  const bl=Math.floor(sr*0.08),buf=actx.createBuffer(1,bl,sr);
-  const d=buf.getChannelData(0);for(let i=0;i<bl;i++)d[i]=Math.random()*2-1;
-  const src=actx.createBufferSource();src.buffer=buf;
+  const src=actx.createBufferSource();src.buffer=hatNoiseBuf;
   const env=actx.createGain();const dec=hatDecay*(0.10+vel*0.90);
   env.gain.setValueAtTime(vel*0.65,t);env.gain.exponentialRampToValueAtTime(0.001,t+dec);
   src.connect(env);env.connect(hatHP);src.start(t);src.stop(t+dec+0.015);
 }
 
 function fireSnare(t,vel=1){
-  const sr=actx.sampleRate;
   const dec=snareDecay*(0.20+vel*0.80);
   const bodyEnv=actx.createGain();bodyEnv.connect(snareHP);
   const o1=actx.createOscillator();o1.type='triangle';o1.frequency.setValueAtTime(185,t);o1.frequency.exponentialRampToValueAtTime(90,t+0.04);
@@ -1313,11 +1331,8 @@ function fireSnare(t,vel=1){
   o1.connect(bodyEnv);o2.connect(o2g);o2g.connect(bodyEnv);
   bodyEnv.gain.setValueAtTime(0,t);bodyEnv.gain.linearRampToValueAtTime(vel*0.80,t+0.002);bodyEnv.gain.exponentialRampToValueAtTime(0.001,t+dec*0.65);
   o1.start(t);o1.stop(t+dec+0.04);o2.start(t);o2.stop(t+dec+0.04);
-  const nLen=Math.floor(sr*0.22);
-  const nBuf=actx.createBuffer(1,nLen,sr);
-  const nd=nBuf.getChannelData(0);
-  for(let i=0;i<nLen;i++) nd[i]=Math.random()*2-1;
-  const ns=actx.createBufferSource();ns.buffer=nBuf;
+  // Reuse pre-allocated noise buffer — no per-note allocation
+  const ns=actx.createBufferSource();ns.buffer=snareNoiseBuf;
   const nbp=actx.createBiquadFilter();nbp.type='bandpass';nbp.frequency.value=3800;nbp.Q.value=0.8;
   const nbp2=actx.createBiquadFilter();nbp2.type='peaking';nbp2.frequency.value=7200;nbp2.Q.value=2.0;nbp2.gain.value=6;
   const noiseEnv=actx.createGain();
@@ -1346,7 +1361,7 @@ function playBass(t,freq){
     o1.start(t);o1.stop(t+bassDecay+0.05);o2.start(t);o2.stop(t+bassDecay+0.05);
   }else if(bassVoice==='FUZZ BASS'){
     const o=actx.createOscillator();o.type='square';o.frequency.value=freq;
-    const ws=actx.createWaveShaper();ws.curve=makeFuzzSquare(10);
+    const ws=actx.createWaveShaper();ws.curve=fuzzSquareCurve; // pre-built, not allocated per-note
     const lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;lp.Q.value=3.5;
     o.connect(ws);ws.connect(lp);lp.connect(env);
     env.gain.setValueAtTime(0,t);env.gain.linearRampToValueAtTime(0.42,t+0.005);env.gain.exponentialRampToValueAtTime(0.001,t+bassDecay);
@@ -1547,6 +1562,7 @@ function evolveScale(){
   bassPattern=genBass();
   leadHarmonyBar=0; leadHarmonyPos=0; leadRootOffset=0; pickHarmMove();
   leadPattern=genLead();
+  shiftPalette(70, 140); // big shift on scale change
   updateHUD();
   setTimeout(evolveScale, SCALE_CHANGE_MS + rnd(-4000,4000));
 }
@@ -1569,6 +1585,7 @@ function evolveMeter(){
   leadPattern=newLead;
   kickPattern=genKick();tomPattern=genTom();hatPattern=genHat();snarePattern=genSnare();
   leadHarmonyBar=0; leadHarmonyPos=0; leadRootOffset=0; pickHarmMove();
+  shiftPalette(50, 100); // mid shift on meter change
   buildStepBar();updateHUD();
   setTimeout(evolveMeter, METER_CHANGE_MS + rnd(-3000,3000));
 }
@@ -1580,6 +1597,7 @@ function evolveVoices(){
   leadDecay=rnd(0.14,0.42);
   bassOctave=Math.random()<0.75?0:1;
   leadOctave=2+Math.floor(Math.random()*2);
+  shiftPalette(55, 110); // mid shift on voice change
   updateHUD();
   setTimeout(evolveVoices, VOICE_CHANGE_MS + rnd(-4000,4000));
 }
@@ -1625,6 +1643,7 @@ function evolveDrums(){
     kickType  = Math.random()<0.80?'sine':'triangle';
   }
 
+  shiftPalette(40, 90); // smaller shift on drum-only change
   setTimeout(evolveDrums, PATTERN_MUTATE_MS * (0.5 + Math.random()*0.9) + rnd(-400,400));
 }
 
@@ -1632,79 +1651,171 @@ function evolveDrums(){
 // STEP BAR
 // ════════════════════════════════════════════════════════
 
+const STEP_COLORS=['#ff2200','#ff4400','#ff6600','#ff8800','#ffaa00','#ffcc00','#ff2200','#ff4400','#ff6600','#ff8800','#ffaa00','#ffcc00','#ff0044','#ff2244'];
+let _lastActiveStep=-1, _lastFillActive=false;
+
 function buildStepBar(){
   const bar=document.getElementById('step-bar');
   bar.innerHTML='';
   for(let i=0;i<timeSig;i++){
     const d=document.createElement('div');d.className='step-pip';bar.appendChild(d);
   }
+  _lastActiveStep=-1; // reset so new pips get painted on next rAF tick
 }
-const STEP_COLORS=['#ff2200','#ff4400','#ff6600','#ff8800','#ffaa00','#ffcc00','#ff2200','#ff4400','#ff6600','#ff8800','#ffaa00','#ffcc00','#ff0044','#ff2244'];
-function updateStepBar(){
-  const pips=document.getElementById('step-bar').children;
-  const active=currentStep%timeSig;
-  // Flash fill color amber/white when a fill is active
-  const fillActive = activeFillPatterns !== null;
-  for(let i=0;i<pips.length;i++){
-    if(i===active){
-      pips[i].style.background = fillActive ? '#ffffaa' : STEP_COLORS[i%STEP_COLORS.length];
-    } else {
-      pips[i].style.background = fillActive && i >= Math.max(0,STEPS-3) ? '#331100' : '#1a0500';
-    }
-  }
-}
-setInterval(()=>{if(isPlaying){updateStepBar();updateHUDLive();}},40);
 
 // ════════════════════════════════════════════════════════
-// HUD
+// HUD — cached DOM refs, write-only-on-change
 // ════════════════════════════════════════════════════════
+
+// Cached cursor line elements — set in cacheDOMRefs
+let _elHline=null, _elVline=null, _xyRect=null;
+let _elHudFuzz=null, _elHudSteps=null, _elStepBar=null;
+let _elHudScale=null,_elHudRoot=null,_elHudBass=null,_elHudLead=null,_elHud=null;
+function cacheDOMRefs(){
+  _elHudFuzz  = document.getElementById('hud-fuzz');
+  _elHudSteps = document.getElementById('hud-steps');
+  _elStepBar  = document.getElementById('step-bar');
+  _elHudScale = document.getElementById('hud-scale');
+  _elHudRoot  = document.getElementById('hud-root');
+  _elHudBass  = document.getElementById('hud-bass');
+  _elHudLead  = document.getElementById('hud-lead');
+  _elHud      = document.getElementById('hud');
+  _elHline    = document.getElementById('xy-hline');
+  _elVline    = document.getElementById('xy-vline');
+  _xyRect     = document.getElementById('xy').getBoundingClientRect();
+}
 
 function updateHUD(){
-  document.getElementById('hud-scale').textContent=currentScaleName;
-  document.getElementById('hud-root').textContent=currentRootName;
-  document.getElementById('hud-steps').textContent=timeSig+' ST';
-  document.getElementById('hud-bass').textContent=bassVoice;
-  document.getElementById('hud-lead').textContent=leadVoice;
+  if(_elHudScale) _elHudScale.textContent=currentScaleName;
+  if(_elHudRoot)  _elHudRoot.textContent=currentRootName;
+  if(_elHudSteps) _elHudSteps.textContent=timeSig+' ST';
+  if(_elHudBass)  _elHudBass.textContent=bassVoice;
+  if(_elHudLead)  _elHudLead.textContent=leadVoice;
 }
 
+let _lastFuzzStr='',_lastStepsStr='';
 function updateHUDLive(){
   const qx = xyX < 0.5 ? 'DARK' : 'SCORCH';
   const qy = xyY < 0.5 ? 'TIGHT' : 'BRUTAL';
   const meterLabel = (currentMeterPool===STEP_POOL_SIMPLE)?'SIMPLE'
-                   : (currentMeterPool===STEP_POOL_MID)?'ODD'
-                   : 'CHAOS';
-  // Show fill type if armed
-  const fillLabel = activeFillPatterns ? ` · ${fillType.toUpperCase()}` : '';
-  const htLabel   = halftimeActive ? ' · HALF' : '';
+                   : (currentMeterPool===STEP_POOL_MID)?'ODD':'CHAOS';
+  const fillLabel  = activeFillPatterns ? ` · ${fillType.toUpperCase()}` : '';
+  const htLabel    = halftimeActive ? ' · HALF' : '';
   const harmLabels = leadHarmonyPhrase <= 2 ? ['HOME','TENS'] : ['HOME','DEPT','TENS','RESV'];
   const harmLabel  = ` · ${harmLabels[leadHarmonyPos % harmLabels.length]}`;
-  document.getElementById('hud-fuzz').textContent = `MFF · ${qx}/${qy} · ${meterLabel}${htLabel}${harmLabel}${fillLabel}`;
-  document.getElementById('hud-steps').textContent = timeSig+' ST';
+  const fuzzStr    = `MFF · ${qx}/${qy} · ${meterLabel}${htLabel}${harmLabel}${fillLabel}`;
+  const stepsStr   = timeSig+' ST';
+  // Only write to DOM when value actually changed — avoids layout thrash
+  if(fuzzStr!==_lastFuzzStr){ _elHudFuzz.textContent=fuzzStr; _lastFuzzStr=fuzzStr; }
+  if(stepsStr!==_lastStepsStr){ _elHudSteps.textContent=stepsStr; _lastStepsStr=stepsStr; }
+}
+
+// Step bar — only repaint on actual change
+function updateStepBar(){
+  const pips=_elStepBar.children;
+  const active=currentStep%timeSig;
+  const fillActive=activeFillPatterns!==null;
+  if(active===_lastActiveStep && fillActive===_lastFillActive) return;
+  _lastActiveStep=active; _lastFillActive=fillActive;
+  for(let i=0;i<pips.length;i++){
+    if(i===active){
+      pips[i].style.background=fillActive?'#ffffaa':STEP_COLORS[i%STEP_COLORS.length];
+    } else {
+      pips[i].style.background=fillActive&&i>=Math.max(0,STEPS-3)?'#331100':'#1a0500';
+    }
+  }
 }
 
 let hudTimer=null;
 function showHUD(){
-  document.getElementById('hud').classList.remove('hidden');
+  _elHud.classList.remove('hidden');
   clearTimeout(hudTimer);
-  hudTimer=setTimeout(()=>document.getElementById('hud').classList.add('hidden'),HUD_HIDE_MS);
+  hudTimer=setTimeout(()=>_elHud.classList.add('hidden'),HUD_HIDE_MS);
 }
 
 // ════════════════════════════════════════════════════════
-// CANVAS VISUALIZER — heat map / scorch aesthetic
+// CANVAS VISUALIZER — optimized
+// Key changes vs v1:
+//   • getMirrors writes into flat Float32Arrays — zero heap allocation per call
+//   • drawFrame drives HUD+stepbar — eliminates the 40ms setInterval entirely
+//   • Scanline tint replaced with single fillRect (H/4 → 1 draw call)
+//   • Between-frame connections only drawn for newest 60% of trail
+//   • Dot pass skips every other trail point (halves dot draw calls)
+//   • ctx and canvas looked up once at boot, not per frame
 // ════════════════════════════════════════════════════════
 
 let W=0,H=0,animFrame=null;
-const FIRE=['#ff0000','#ff2200','#ff4400','#ff6600','#ff8800','#ffaa00','#ffcc00','#ffee00'];
+// ── DYNAMIC VISUALIZER PALETTE
+// vizHue is the CURRENT rendered hue. vizHueTarget is where it's heading.
+// drawFrame lerps vizHue toward vizHueTarget each tick — smooth rainbow drift.
+// evolve events only move the target; the visual catches up gradually.
+let vizHue       = 18;
+let vizHueTarget = 18;
+const VIZ_LERP   = 0.035; // faster — full shift completes in ~1.5s at 60fps
+let FIRE = buildPalette(vizHue);
 
-function getMirrors(px,py){
+function buildPalette(hue){
+  const palette = [];
+  for(let i=0;i<8;i++){
+    const t = i/7;
+    const h = (hue + t*80) % 360;
+    const s = 100;
+    const l = 28 + t*42;
+    palette.push(hslToHex(h,s,l));
+  }
+  return palette;
+}
+
+function hslToHex(h,s,l){
+  s/=100; l/=100;
+  const a=s*Math.min(l,1-l);
+  const f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))));}
+  return '#'+[f(0),f(8),f(4)].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+
+// Move the target hue forward by a random arc — always forward so it
+// continuously cycles the rainbow rather than bouncing back and forth
+function shiftPalette(minArc=60, maxArc=140){
+  const arc = rnd(minArc, maxArc); // always positive — steady forward march
+  vizHueTarget = (vizHueTarget + arc) % 360;
+}
+
+let _lastBuiltHue = -999;
+function tickPalette(){
+  // Continuous slow drift even between evolve events — 0.15°/frame ≈ full
+  // rainbow cycle in ~40 seconds at 60fps so it's always gently moving
+  vizHueTarget = (vizHueTarget + 0.15) % 360;
+
+  // Shortest-path lerp toward target
+  let delta = vizHueTarget - vizHue;
+  if(delta >  180) delta -= 360;
+  if(delta < -180) delta += 360;
+  if(Math.abs(delta) < 0.05){ vizHue = vizHueTarget; return; }
+  vizHue = (vizHue + delta * VIZ_LERP + 360) % 360;
+
+  // Rebuild palette only when hue has visibly shifted
+  if(Math.abs(vizHue - _lastBuiltHue) > 0.5){
+    FIRE = buildPalette(vizHue);
+    _lastBuiltHue = vizHue;
+  }
+}
+
+// Flat reusable arrays for mirror coords — no per-frame object allocation
+const _mX=new Float32Array(12), _mY=new Float32Array(12);
+// Second set for previous trail point in between-connections pass
+const _pX=new Float32Array(12), _pY=new Float32Array(12);
+
+let _canvas=null, _ctx=null;
+
+function getMirrorsInto(px,py,outX,outY){
   const cx=W/2,cy=H/2,dx=px-cx,dy=py-cy;
   const dist=Math.sqrt(dx*dx+dy*dy),base=Math.atan2(dy,dx);
-  const folds=timeSig,nodes=[];
+  const folds=timeSig;
   for(let i=0;i<folds;i++){
     const a=base+i*(Math.PI*2/folds),m=(i%2===0)?1:-1,fa=a*m;
-    nodes.push({x:cx+Math.cos(fa)*dist,y:cy+Math.sin(fa)*dist});
+    outX[i]=cx+Math.cos(fa)*dist; outY[i]=cy+Math.sin(fa)*dist;
   }
-  return nodes;
+  return folds;
 }
 
 function pxLine(ctx,x0,y0,x1,y1,col,alpha){
@@ -1720,56 +1831,76 @@ function pxDot(ctx,x,y,col,alpha,sz){
 }
 
 function drawFrame(){
-  const canvas=document.getElementById('xy');
-  if(!canvas)return;
-  const ctx=canvas.getContext('2d');
+  if(!_canvas){animFrame=requestAnimationFrame(drawFrame);return;}
+  const ctx=_ctx;
+
+  // Drive HUD + step bar from rAF — no separate interval needed
+  if(isPlaying){ updateStepBar(); updateHUDLive(); }
+  tickPalette(); // smooth hue drift toward target
+
   ctx.fillStyle='rgba(5,2,0,0.28)';
   ctx.fillRect(0,0,W,H);
-  ctx.globalAlpha=0.008;ctx.fillStyle='#ff4400';
-  for(let gy=0;gy<H;gy+=4)ctx.fillRect(0,gy,W,1);
+  // Single tinted rect replaces H/4 individual scanline fillRects
+  ctx.globalAlpha=0.006;ctx.fillStyle='#ff3300';
+  ctx.fillRect(0,0,W,H);
   ctx.globalAlpha=1;
 
-  if(xyTrail.length<1){animFrame=requestAnimationFrame(drawFrame);return;}
+  const tLen=xyTrail.length;
+  if(tLen<1){animFrame=requestAnimationFrame(drawFrame);return;}
 
-  const nf=xyTrail.map(p=>getMirrors(p.x*W,(1-p.y)*H));
-
-  xyTrail.forEach((p,i)=>{
-    const ratio=i/xyTrail.length,col=FIRE[Math.floor(ratio*FIRE.length)],a=ratio*0.50+0.04;
-    const nodes=nf[i],n=nodes.length;
-    for(let j=0;j<n;j++)pxLine(ctx,nodes[j].x,nodes[j].y,nodes[(j+1)%n].x,nodes[(j+1)%n].y,col,a*0.72);
-    if(ratio>0.3&&n>=4)for(let j=0;j<n;j++)pxLine(ctx,nodes[j].x,nodes[j].y,nodes[(j+2)%n].x,nodes[(j+2)%n].y,FIRE[(Math.floor(ratio*FIRE.length)+2)%FIRE.length],a*0.32);
-    if(ratio>0.6&&n>=6)for(let j=0;j<n;j++)pxLine(ctx,nodes[j].x,nodes[j].y,nodes[(j+3)%n].x,nodes[(j+3)%n].y,FIRE[(Math.floor(ratio*FIRE.length)+4)%FIRE.length],a*0.16);
-  });
-  for(let i=1;i<nf.length;i++){
-    const ratio=i/nf.length,col=FIRE[Math.floor(ratio*FIRE.length)];
-    const prev=nf[i-1],curr=nf[i],n=Math.min(prev.length,curr.length);
-    for(let j=0;j<n;j++)pxLine(ctx,prev[j].x,prev[j].y,curr[j].x,curr[j].y,col,ratio*0.42+0.03);
+  // Pass 1: polygon edges for each trail point
+  for(let i=0;i<tLen;i++){
+    const p=xyTrail[i];
+    const ratio=i/tLen;
+    const n=getMirrorsInto(p.x*W,(1-p.y)*H,_mX,_mY);
+    const col=FIRE[Math.floor(ratio*FIRE.length)];
+    const a=ratio*0.50+0.04;
+    for(let j=0;j<n;j++) pxLine(ctx,_mX[j],_mY[j],_mX[(j+1)%n],_mY[(j+1)%n],col,a*0.72);
+    if(ratio>0.3&&n>=4) for(let j=0;j<n;j++) pxLine(ctx,_mX[j],_mY[j],_mX[(j+2)%n],_mY[(j+2)%n],FIRE[(Math.floor(ratio*FIRE.length)+2)%FIRE.length],a*0.32);
+    if(ratio>0.6&&n>=6) for(let j=0;j<n;j++) pxLine(ctx,_mX[j],_mY[j],_mX[(j+3)%n],_mY[(j+3)%n],FIRE[(Math.floor(ratio*FIRE.length)+4)%FIRE.length],a*0.16);
   }
-  xyTrail.forEach((p,i)=>{
-    const ratio=i/xyTrail.length,col=FIRE[Math.floor(ratio*FIRE.length)];
-    nf[i].forEach(node=>pxDot(ctx,node.x,node.y,col,ratio*0.70+0.06,ratio<0.8?4:6));
-  });
-  const head=nf[nf.length-1];
+
+  // Pass 2: between-frame connections — only newest 60% of trail
+  const connStart=Math.max(1,Math.floor(tLen*0.4));
+  for(let i=connStart;i<tLen;i++){
+    const ratio=i/tLen,col=FIRE[Math.floor(ratio*FIRE.length)];
+    const np=getMirrorsInto(xyTrail[i-1].x*W,(1-xyTrail[i-1].y)*H,_pX,_pY);
+    const nc=getMirrorsInto(xyTrail[i].x*W,(1-xyTrail[i].y)*H,_mX,_mY);
+    const n=Math.min(np,nc);
+    for(let j=0;j<n;j++) pxLine(ctx,_pX[j],_pY[j],_mX[j],_mY[j],col,ratio*0.42+0.03);
+  }
+
+  // Pass 3: dots — every other point to halve draw calls
+  for(let i=0;i<tLen;i+=2){
+    const ratio=i/tLen,col=FIRE[Math.floor(ratio*FIRE.length)];
+    const n=getMirrorsInto(xyTrail[i].x*W,(1-xyTrail[i].y)*H,_mX,_mY);
+    for(let j=0;j<n;j++) pxDot(ctx,_mX[j],_mY[j],col,ratio*0.70+0.06,ratio<0.8?4:6);
+  }
+
+  // Pass 4: head — always full quality
+  const head=xyTrail[tLen-1];
+  const hn=getMirrorsInto(head.x*W,(1-head.y)*H,_mX,_mY);
   const curColIdx=Math.floor((xyX*0.5+xyY*0.5)*FIRE.length)%FIRE.length;
   const curCol=FIRE[curColIdx];
-  head.forEach(node=>{
-    pxDot(ctx,node.x,node.y,'#fff',0.95,5);
-    pxDot(ctx,node.x,node.y,curCol,0.50,10);
+  for(let j=0;j<hn;j++){
+    pxDot(ctx,_mX[j],_mY[j],'#fff',0.95,5);
+    pxDot(ctx,_mX[j],_mY[j],curCol,0.50,10);
     ctx.globalAlpha=0.08;ctx.fillStyle=curCol;
-    ctx.fillRect(Math.round(node.x/3)*3-15,Math.round(node.y/3)*3-15,30,30);
+    ctx.fillRect(Math.round(_mX[j]/3)*3-15,Math.round(_mY[j]/3)*3-15,30,30);
     ctx.globalAlpha=1;
-  });
-  const n=head.length;
-  for(let j=0;j<n;j++)pxLine(ctx,head[j].x,head[j].y,head[(j+1)%n].x,head[(j+1)%n].y,curCol,0.90);
-  for(let j=0;j<n;j++)pxLine(ctx,head[j].x,head[j].y,head[(j+2)%n].x,head[(j+2)%n].y,FIRE[(curColIdx+3)%FIRE.length],0.38);
+  }
+  for(let j=0;j<hn;j++) pxLine(ctx,_mX[j],_mY[j],_mX[(j+1)%hn],_mY[(j+1)%hn],curCol,0.90);
+  for(let j=0;j<hn;j++) pxLine(ctx,_mX[j],_mY[j],_mX[(j+2)%hn],_mY[(j+2)%hn],FIRE[(curColIdx+3)%FIRE.length],0.38);
 
   animFrame=requestAnimationFrame(drawFrame);
 }
 
 function resizeCanvas(){
-  const c=document.getElementById('xy');
-  W=c.offsetWidth;H=c.offsetHeight;
-  c.width=W;c.height=H;
+  _canvas=document.getElementById('xy');
+  _ctx=_canvas.getContext('2d');
+  W=_canvas.offsetWidth;H=_canvas.offsetHeight;
+  _canvas.width=W;_canvas.height=H;
+  _xyRect=_canvas.getBoundingClientRect(); // refresh cached rect on resize
   xyTrail=[];
 }
 
@@ -1830,7 +1961,7 @@ function handleMouseUp(){
 }
 
 function handleMove(cx,cy){
-  const rect=document.getElementById('xy').getBoundingClientRect();
+  const rect=_xyRect||document.getElementById('xy').getBoundingClientRect();
   xyX=clamp((cx-rect.left)/rect.width,0,1);
   xyY=clamp(1-(cy-rect.top)/rect.height,0,1);
   if(xyLoop.length===0||Math.hypot(xyX-xyLoop[xyLoop.length-1].x,xyY-xyLoop[xyLoop.length-1].y)>0.005){
@@ -1891,6 +2022,7 @@ document.getElementById('init-btn').addEventListener('click',()=>{
   document.getElementById('init').style.display='none';
   document.getElementById('main').style.display='block';
 
+  cacheDOMRefs(); // cache all DOM refs before any rendering starts
   resizeCanvas();
   window.addEventListener('resize',resizeCanvas);
 
@@ -1920,5 +2052,6 @@ document.getElementById('init-btn').addEventListener('click',()=>{
   setTimeout(evolveDrums, PATTERN_MUTATE_MS * 0.7 + 2000);
 });
 </script>
+
 </body>
 </html>
