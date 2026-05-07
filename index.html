@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -11,105 +10,105 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 
 html,body{
-background:#050505;
-width:100%;height:100%;
-overflow:hidden;
--webkit-tap-highlight-color:transparent;
-touch-action:none;
--webkit-user-select:none;user-select:none;
-font-family:‘VT323’,monospace;
+  background:#050505;
+  width:100%;height:100%;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:none;
+  -webkit-user-select:none;user-select:none;
+  font-family:'VT323',monospace;
 }
 
 #init{
-position:fixed;inset:0;z-index:100;
-display:flex;flex-direction:column;align-items:center;justify-content:center;
-background:#050505;gap:0;
+  position:fixed;inset:0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#050505;gap:0;
 }
 #init-canvas{position:absolute;inset:0;opacity:0.15;}
 .init-wordmark{
-position:relative;z-index:2;
-font-size:clamp(64px,18vw,120px);
-line-height:0.88;
-letter-spacing:2px;
-text-align:center;
-background:linear-gradient(135deg,#ff2200 0%,#ff6600 30%,#ffcc00 55%,#ff0044 100%);
--webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-filter:drop-shadow(0 0 40px rgba(255,40,0,0.5));
+  position:relative;z-index:2;
+  font-size:clamp(64px,18vw,120px);
+  line-height:0.88;
+  letter-spacing:2px;
+  text-align:center;
+  background:linear-gradient(135deg,#ff2200 0%,#ff6600 30%,#ffcc00 55%,#ff0044 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 40px rgba(255,40,0,0.5));
 }
 .init-sub{
-position:relative;z-index:2;
-font-family:‘VT323’,monospace;
-font-size:14px;letter-spacing:6px;
-color:#331100;margin-top:12px;margin-bottom:36px;
-text-transform:uppercase;
+  position:relative;z-index:2;
+  font-family:'VT323',monospace;
+  font-size:14px;letter-spacing:6px;
+  color:#331100;margin-top:12px;margin-bottom:36px;
+  text-transform:uppercase;
 }
 #init-btn{
-position:relative;z-index:2;
-background:transparent;
-border:none;
-color:#884422;
-font-family:‘VT323’,monospace;
-font-size:22px;letter-spacing:8px;
-text-transform:uppercase;
-cursor:pointer;
-padding:14px 0;
-width:200px;
-text-align:center;
-transition:color .15s;
-outline:1px solid #552211;
+  position:relative;z-index:2;
+  background:transparent;
+  border:none;
+  color:#884422;
+  font-family:'VT323',monospace;
+  font-size:22px;letter-spacing:8px;
+  text-transform:uppercase;
+  cursor:pointer;
+  padding:14px 0;
+  width:200px;
+  text-align:center;
+  transition:color .15s;
+  outline:1px solid #552211;
 }
 #init-btn:hover{color:#ff2200;outline-color:#ff2200;}
 #init-btn:active{transform:translate(1px,1px);}
 
 #bpm-select{
-position:relative;z-index:2;
-display:flex;gap:6px;margin-bottom:22px;
+  position:relative;z-index:2;
+  display:flex;gap:6px;margin-bottom:22px;
 }
 .bpm-btn{
-background:transparent;
-border:none;
-outline:1px solid #552211;
-color:#884422;
-font-family:‘VT323’,monospace;
-font-size:18px;letter-spacing:4px;
-text-transform:uppercase;
-cursor:pointer;
-padding:8px 0;
-width:56px;
-text-align:center;
-transition:color .12s, outline-color .12s;
+  background:transparent;
+  border:none;
+  outline:1px solid #552211;
+  color:#884422;
+  font-family:'VT323',monospace;
+  font-size:18px;letter-spacing:4px;
+  text-transform:uppercase;
+  cursor:pointer;
+  padding:8px 0;
+  width:56px;
+  text-align:center;
+  transition:color .12s, outline-color .12s;
 }
 .bpm-btn:hover{color:#ff4400;outline-color:#ff4400;}
 .bpm-btn.active{color:#ff2200;outline-color:#ff2200;}
 
 #main{
-position:fixed;inset:0;
-display:none;
+  position:fixed;inset:0;
+  display:none;
 }
 
 #xy{
-position:absolute;inset:0;
-width:100%;height:100%;
-touch-action:none;
-cursor:crosshair;
-image-rendering:pixelated;
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  touch-action:none;
+  cursor:crosshair;
+  image-rendering:pixelated;
 }
 
 #hud{
-position:absolute;inset:0;
-pointer-events:none;
-transition:opacity 1.2s ease;
+  position:absolute;inset:0;
+  pointer-events:none;
+  transition:opacity 1.2s ease;
 }
 #hud.hidden{opacity:0;}
 
 .hud-corner{
-position:absolute;
-font-family:‘VT323’,monospace;
-font-size:13px;
-letter-spacing:3px;
-color:rgba(255,80,0,0.25);
-text-transform:uppercase;
-line-height:1.4;
+  position:absolute;
+  font-family:'VT323',monospace;
+  font-size:13px;
+  letter-spacing:3px;
+  color:rgba(255,80,0,0.25);
+  text-transform:uppercase;
+  line-height:1.4;
 }
 .hud-tl{top:12px;left:14px;}
 .hud-tr{top:12px;right:14px;text-align:right;}
@@ -117,39 +116,169 @@ line-height:1.4;
 .hud-br{bottom:16px;right:14px;text-align:right;}
 
 #step-bar{
-position:absolute;top:0;left:0;right:0;height:3px;
-display:flex;gap:1px;padding:0 1px;
+  position:absolute;top:0;left:0;right:0;height:3px;
+  display:flex;gap:1px;padding:0 1px;
 }
 .step-pip{flex:1;background:#0d0d0d;transition:background .04s;}
 .step-pip.on{background:#ff2200;}
 
 /* XY cursor crosshair lines */
 #xy-cursor{
-position:absolute;inset:0;pointer-events:none;
-overflow:hidden;
+  position:absolute;inset:0;pointer-events:none;
+  overflow:hidden;
 }
 #xy-hline,#xy-vline{
-position:absolute;
-background:rgba(255,60,0,0.12);
-transition:none;
+  position:absolute;
+  background:rgba(255,60,0,0.12);
+  transition:none;
 }
 #xy-hline{height:1px;left:0;right:0;}
 #xy-vline{width:1px;top:0;bottom:0;}
 
 .touch-ring{
-position:absolute;
-border-radius:50%;
-border:2px solid rgba(255,60,0,0.6);
-pointer-events:none;
-animation:ring-out 0.5s ease-out forwards;
-transform:translate(-50%,-50%) scale(0);
+  position:absolute;
+  border-radius:50%;
+  border:2px solid rgba(255,60,0,0.6);
+  pointer-events:none;
+  animation:ring-out 0.5s ease-out forwards;
+  transform:translate(-50%,-50%) scale(0);
 }
 @keyframes ring-out{
-0%{transform:translate(-50%,-50%) scale(0);opacity:1;}
-100%{transform:translate(-50%,-50%) scale(4);opacity:0;}
+  0%{transform:translate(-50%,-50%) scale(0);opacity:1;}
+  100%{transform:translate(-50%,-50%) scale(4);opacity:0;}
 }
-</style>
 
+/* ── QUADRANT OVERLAY ── */
+#xy-overlay{
+  position:absolute;inset:0;
+  pointer-events:none;
+  transition:opacity 1.8s ease;
+  z-index:10;
+}
+#xy-overlay.fade{opacity:0;}
+.q-crosshair-h{
+  position:absolute;top:50%;left:5%;right:5%;
+  height:1px;background:rgba(255,102,0,0.25);
+}
+.q-crosshair-v{
+  position:absolute;left:50%;top:5%;bottom:28%;
+  width:1px;background:rgba(255,102,0,0.25);
+}
+.q-center{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'VT323',monospace;
+  font-size:26px;letter-spacing:6px;
+  color:rgba(255,102,0,0.85);
+  text-transform:uppercase;
+}
+.q-label{
+  position:absolute;
+  width:44%;
+  font-family:'VT323',monospace;
+  text-transform:uppercase;
+  line-height:1.5;
+}
+.q-title{
+  font-size:26px;letter-spacing:4px;
+  color:rgba(255,102,0,0.90);
+}
+.q-desc{
+  font-size:22px;letter-spacing:2px;
+  color:rgba(255,102,0,0.62);
+}
+.q-tl{top:6%;left:4%;}
+.q-tr{top:6%;right:4%;text-align:right;}
+.q-bl{top:54%;left:4%;}
+.q-br{top:54%;right:4%;text-align:right;}
+
+#tap-legend{
+  position:absolute;
+  bottom:4%;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  align-items:center;
+}
+.tap-leg-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-family:'VT323',monospace;
+  font-size:24px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.tap-leg-dots{
+  color:rgba(255,102,0,0.85);
+  letter-spacing:2px;
+  min-width:80px;
+  font-size:16px;
+  text-align:right;
+}
+.tap-leg-label{
+  color:rgba(255,102,0,0.52);
+  min-width:160px;
+}
+
+/* ── STUTTER / SPOTLIGHT OVERLAY ── */
+#stutter-overlay{
+  position:absolute;inset:0;
+  pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;
+  transition:opacity 0.12s ease;
+}
+#stutter-overlay.active{opacity:1;}
+#stutter-ring{position:relative;width:120px;height:120px;}
+#stutter-ring svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  transform:rotate(-90deg);
+}
+#stutter-ring-track{fill:none;stroke:rgba(255,80,0,0.12);stroke-width:3;}
+#stutter-ring-progress{
+  fill:none;stroke:#ff4400;stroke-width:3;
+  stroke-linecap:square;
+  stroke-dasharray:339.3;
+  stroke-dashoffset:339.3;
+  transition:stroke-dashoffset 0.08s linear,stroke 0.1s ease;
+}
+#stutter-label{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  font-family:'VT323',monospace;
+  color:#ff4400;line-height:1;
+}
+#stutter-count{font-size:42px;letter-spacing:0;}
+#stutter-mode{font-size:11px;letter-spacing:4px;color:rgba(255,80,0,0.55);}
+
+/* ── TAP DOTS ── */
+#tap-dots{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;pointer-events:none;
+  opacity:0;transition:opacity 0.15s ease;
+}
+#tap-dots.visible{opacity:1;}
+.tap-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#ff4400;
+  transform:scale(0);
+  transition:transform 0.1s cubic-bezier(0.34,1.56,0.64,1),background 0.2s ease;
+}
+.tap-dot.lit{transform:scale(1);}
+.tap-dot.dim{background:rgba(255,68,0,0.25);}
+
+/* Step bar flash during stutter */
+@keyframes stutter-flash{
+  0%,100%{opacity:1;}
+  50%{opacity:0.3;}
+}
+.step-pip.stutter-active{animation:stutter-flash 0.18s ease infinite;}
+</style>
 </head>
 <body>
 
@@ -174,34 +303,78 @@ transform:translate(-50%,-50%) scale(0);
     <div id="xy-vline"></div>
   </div>
 
+  <!-- Quadrant info overlay — fades on first touch -->
+  <div id="xy-overlay">
+    <div class="q-label q-tl">
+      <div class="q-desc">dense kick · mud · odd meter · ghost heavy</div>
+    </div>
+    <div class="q-label q-tr">
+      <div class="q-desc">full chaos · noise wall · max drive · fills</div>
+    </div>
+    <div class="q-label q-bl">
+      <div class="q-desc">sparse · bass drone · simple meter · clean</div>
+    </div>
+    <div class="q-label q-br">
+      <div class="q-desc">bright filter · acid lead · syncopated · light</div>
+    </div>
+    <div class="q-crosshair-h"></div>
+    <div class="q-crosshair-v"></div>
+    <div class="q-center">TOUCH · DRAG</div>
+    <div id="tap-legend">
+      <div class="tap-leg-row"><span class="tap-leg-dots">●●</span><span class="tap-leg-label">stutter 2 steps</span></div>
+      <div class="tap-leg-row"><span class="tap-leg-dots">●●●</span><span class="tap-leg-label">loop 8 steps</span></div>
+      <div class="tap-leg-row"><span class="tap-leg-dots">●●●●</span><span class="tap-leg-label">lead solo</span></div>
+      <div class="tap-leg-row"><span class="tap-leg-dots">●●●●●</span><span class="tap-leg-label">half time lock</span></div>
+      <div class="tap-leg-row"><span class="tap-leg-dots">●●●●●●</span><span class="tap-leg-label">drum solo</span></div>
+    </div>
+  </div>
+
+  <!-- Stutter / Spotlight overlay -->
+  <div id="stutter-overlay">
+    <div id="stutter-ring">
+      <svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+        <circle id="stutter-ring-track" cx="54" cy="54" r="54"/>
+        <circle id="stutter-ring-progress" cx="54" cy="54" r="54"/>
+      </svg>
+      <div id="stutter-label">
+        <div id="stutter-count">4</div>
+        <div id="stutter-mode">STUTTER</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tap feedback dots -->
+  <div id="tap-dots">
+    <div class="tap-dot" id="tap-dot-1"></div>
+    <div class="tap-dot" id="tap-dot-2"></div>
+    <div class="tap-dot" id="tap-dot-3"></div>
+    <div class="tap-dot" id="tap-dot-4"></div>
+    <div class="tap-dot" id="tap-dot-5"></div>
+    <div class="tap-dot" id="tap-dot-6"></div>
+  </div>
+
   <div id="hud">
     <div id="step-bar"></div>
 
-```
-<div class="hud-corner hud-tl">
-  <div id="hud-title">FRENCH MATH</div>
-```
-
+    <div class="hud-corner hud-tl">
+      <div id="hud-title">FRENCH MATH</div>
   <div id="hud-bpm">110 BPM</div>
     </div>
 
-```
-<div class="hud-corner hud-tr">
-  <div id="hud-scale">BAYATI</div>
-  <div id="hud-root">D</div>
-</div>
+    <div class="hud-corner hud-tr">
+      <div id="hud-scale">BAYATI</div>
+      <div id="hud-root">D</div>
+    </div>
 
-<div class="hud-corner hud-bl">
-  <div id="hud-fuzz">MFF · SCORCH</div>
-  <div id="hud-steps">5 ST</div>
-</div>
+    <div class="hud-corner hud-bl">
+      <div id="hud-fuzz">MFF · SCORCH</div>
+      <div id="hud-steps">5 ST</div>
+    </div>
 
-<div class="hud-corner hud-br">
-  <div id="hud-bass">MUD SAW</div>
-  <div id="hud-lead">SCREAM SAW</div>
-</div>
-```
-
+    <div class="hud-corner hud-br">
+      <div id="hud-bass">MUD SAW</div>
+      <div id="hud-lead">SCREAM SAW</div>
+    </div>
   </div>
 </div>
 
@@ -281,6 +454,22 @@ let STEPS = 5, LEAD_STEPS = 5, timeSig = 5;
 let drumsPlaying = true;
 let bassActive = false, bassPlayingActive = false;
 let leadActive = false, leadPlayingActive = false;
+
+// ── TAP / STUTTER / SOLO STATE — declared here so scheduleStep and evolve
+// functions can reference them before the tap system JS block
+let stutterActive       = false;
+let stutterSteps        = [];
+let stutterPos          = 0;
+let stutterRepeats      = 0;
+let stutterTotal        = 0;
+let stutterStepsDone    = 0;
+let spotlightActive         = false;
+let spotlightStepsRemaining = 0;
+let tapForcedHalftime       = false;
+let drumSoloActive          = false;
+let drumSoloStepsRemaining  = 0;
+const STEP_HISTORY_LEN = 16;
+let stepHistory = [];
 
 let kickPattern = [], tomPattern = [], hatPattern = [], snarePattern = [];
 let bassPattern = [], leadPattern = [], leadStepCounter = 0;
@@ -1497,8 +1686,70 @@ function playLead(t,freq){
 // ════════════════════════════════════════════════════════
 
 function scheduleStep(s,t,sd){
+  // Always record snapshot first — keeps history fresh even during stutter/spotlight
+  recordStepSnapshot(s);
+
   // Bar wrap: fire onBarStart on step 0
   if(s === 0) onBarStart();
+
+  // ── STUTTER MODE (2-tap / 3-tap)
+  if(stutterActive){
+    const snap = stutterSteps[stutterPos % stutterSteps.length];
+    fireSnapSlot(snap.kick,  (tt,v)=>fireKick(tt,kickFreq,v),  t, sd);
+    fireSnapSlot(snap.hat,   (tt,v)=>fireHat(tt,v),            t, sd);
+    fireSnapSlot(snap.snare, (tt,v)=>fireSnare(tt,v),          t, sd);
+    fireSnapSlot(snap.tom,   (tt,v)=>fireTom(tt,tomFreq,v),    t, sd);
+    if(bassActive&&bassPlayingActive&&snap.bassFreq!=null) playBass(t,snap.bassFreq);
+    if(leadActive&&leadPlayingActive&&snap.leadFreq!=null) playLead(t,snap.leadFreq);
+    stutterPos++;
+    stutterStepsDone++;
+    if(stutterPos >= stutterSteps.length){
+      stutterPos=0;
+      stutterRepeats--;
+      updateStutterRing(stutterRepeats, stutterTotal);
+      if(stutterRepeats <= 0) endStutter();
+    }
+    return; // skip normal scheduling
+  }
+
+  // ── SPOTLIGHT MODE (4-tap — lead solo, drums+bass silent)
+  if(spotlightActive){
+    if(leadActive&&leadPlayingActive&&leadPattern[leadStepCounter]!=null)
+      playLead(t, leadPattern[leadStepCounter]);
+    leadStepCounter=(leadStepCounter+1)%LEAD_STEPS;
+    const frac = spotlightStepsRemaining / timeSig;
+    updateStutterRing(Math.round(frac*100), 100);
+    document.getElementById('stutter-ring-progress').style.stroke='#ffcc00';
+    document.getElementById('stutter-count').textContent='◎';
+    spotlightStepsRemaining--;
+    if(spotlightStepsRemaining <= 0) endSpotlight();
+    return; // skip normal scheduling
+  }
+
+  // ── DRUM SOLO MODE (6-tap — bass + lead silent, drums only)
+  if(drumSoloActive){
+    // Drums fire normally via the pattern getters below — just skip bass/lead
+    const kPat=getKickPat(),hPat=getHatPat(),sPat=getSnarePat(),tPat=getTomPat();
+    const ap=0.06,dp=0.08;
+    function fireSlotSolo(evts,fn,baseFreq){
+      if(!evts){if(Math.random()<ap*0.3)fn(t+Math.random()*sd*0.4,baseFreq,0.08+Math.random()*0.10);return;}
+      evts.forEach(ev=>{if(!ev)return;const ig=ev.role==='ghost';if(ig&&Math.random()>0.65)return;if(Math.random()<dp*(ig?1.4:0.5))return;fn(t+ev.offset*sd,baseFreq||1,ev.vel);});
+    }
+    fireSlotSolo(kPat[s],(tt,f,v)=>fireKick(tt,f,v),kickFreq);
+    fireSlotSolo(tPat[s],(tt,f,v)=>fireTom(tt,f,v),tomFreq);
+    fireSlotSolo(sPat[s],(tt,f,v)=>fireSnare(tt,v),1);
+    const hs=hPat[s];
+    if(!hs){if(Math.random()<ap*0.18)fireHat(t+Math.random()*sd*0.4,0.07+Math.random()*0.09);}
+    else hs.forEach(ev=>{if(!ev)return;const ig=ev.role==='ghost';if(ig&&Math.random()>0.65)return;if(Math.random()<dp*(ig?1.3:0.4))return;fireHat(t+ev.offset*sd,ev.vel);});
+    // Drain ring UI
+    const frac = drumSoloStepsRemaining / timeSig;
+    updateStutterRing(Math.round(frac*100), 100);
+    document.getElementById('stutter-ring-progress').style.stroke='#ff2200';
+    document.getElementById('stutter-count').textContent='◉';
+    drumSoloStepsRemaining--;
+    if(drumSoloStepsRemaining <= 0) endDrumSolo();
+    return;
+  }
 
   const ap=0.06,dp=0.08;
 
@@ -1563,11 +1814,13 @@ function evolveScale(){
   leadHarmonyBar=0; leadHarmonyPos=0; leadRootOffset=0; pickHarmMove();
   leadPattern=genLead();
   shiftPalette(70, 140); // big shift on scale change
+  if(tapForcedHalftime) endTapHalftime();
   updateHUD();
   setTimeout(evolveScale, SCALE_CHANGE_MS + rnd(-4000,4000));
 }
 
 function evolveMeter(){
+  if(stutterActive){ setTimeout(evolveMeter, 2000); return; }
   const pool = currentMeterPool || STEP_POOL_MID;
   const n = pick(pool);
   timeSig=n;STEPS=n;LEAD_STEPS=n;
@@ -1586,6 +1839,7 @@ function evolveMeter(){
   kickPattern=genKick();tomPattern=genTom();hatPattern=genHat();snarePattern=genSnare();
   leadHarmonyBar=0; leadHarmonyPos=0; leadRootOffset=0; pickHarmMove();
   shiftPalette(50, 100); // mid shift on meter change
+  if(tapForcedHalftime) endTapHalftime();
   buildStepBar();updateHUD();
   setTimeout(evolveMeter, METER_CHANGE_MS + rnd(-3000,3000));
 }
@@ -1598,6 +1852,7 @@ function evolveVoices(){
   bassOctave=Math.random()<0.75?0:1;
   leadOctave=2+Math.floor(Math.random()*2);
   shiftPalette(55, 110); // mid shift on voice change
+  if(tapForcedHalftime) endTapHalftime();
   updateHUD();
   setTimeout(evolveVoices, VOICE_CHANGE_MS + rnd(-4000,4000));
 }
@@ -1624,6 +1879,7 @@ function evolvePatterns(){
 }
 
 function evolveDrums(){
+  if(stutterActive){ setTimeout(evolveDrums, 1500); return; }
   const r = Math.random();
   if(r < 0.30)       kickPattern  = genKick();
   else if(r < 0.55)  hatPattern   = genHat();
@@ -1699,11 +1955,16 @@ function updateHUDLive(){
   const qy = xyY < 0.5 ? 'TIGHT' : 'BRUTAL';
   const meterLabel = (currentMeterPool===STEP_POOL_SIMPLE)?'SIMPLE'
                    : (currentMeterPool===STEP_POOL_MID)?'ODD':'CHAOS';
-  const fillLabel  = activeFillPatterns ? ` · ${fillType.toUpperCase()}` : '';
-  const htLabel    = halftimeActive ? ' · HALF' : '';
-  const harmLabels = leadHarmonyPhrase <= 2 ? ['HOME','TENS'] : ['HOME','DEPT','TENS','RESV'];
-  const harmLabel  = ` · ${harmLabels[leadHarmonyPos % harmLabels.length]}`;
-  const fuzzStr    = `MFF · ${qx}/${qy} · ${meterLabel}${htLabel}${harmLabel}${fillLabel}`;
+  const fillLabel    = activeFillPatterns ? ` · ${fillType.toUpperCase()}` : '';
+  const htLabel      = halftimeActive ? ' · HALF' : '';
+  const harmLabels   = leadHarmonyPhrase <= 2 ? ['HOME','TENS'] : ['HOME','DEPT','TENS','RESV'];
+  const harmLabel    = ` · ${harmLabels[leadHarmonyPos % harmLabels.length]}`;
+  const stutterLabel = stutterActive      ? ` · STUT×${stutterRepeats}`
+                     : spotlightActive    ? ' · SOLO'
+                     : tapForcedHalftime  ? ' · HALF LOCK'
+                     : drumSoloActive     ? ' · DRUM SOLO'
+                     : '';
+  const fuzzStr      = `MFF · ${qx}/${qy} · ${meterLabel}${htLabel}${harmLabel}${stutterLabel}${fillLabel}`;
   const stepsStr   = timeSig+' ST';
   // Only write to DOM when value actually changed — avoids layout thrash
   if(fuzzStr!==_lastFuzzStr){ _elHudFuzz.textContent=fuzzStr; _lastFuzzStr=fuzzStr; }
@@ -1919,45 +2180,294 @@ function spawnRipple(x,y){
 }
 
 // ════════════════════════════════════════════════════════
+// TAP SYSTEM — 2-tap stutter, 3-tap loop, 4-tap spotlight
+// ════════════════════════════════════════════════════════
+
+// ── TAP DETECTION CONSTANTS
+const TAP_STALE_MS    = 1200; // wider window so 6 taps can accumulate
+const TAP_COMMIT_MS   = 450;  // base wait after last tap
+const TAP_MAX_MOVE_PX = 22;
+const TAP_MAX_DUR_MS  = 300;
+
+// ── TAP STATE
+let tapHistory     = [];
+let tapDownTime    = 0;
+let tapDownX       = 0;
+let tapDownY       = 0;
+let tapCommitTimer = null;
+
+// ── STEP SNAPSHOT RECORDER — call at top of scheduleStep every tick
+function recordStepSnapshot(s){
+  stepHistory.push({
+    kick:     kickPattern[s]  || null,
+    hat:      hatPattern[s]   || null,
+    snare:    snarePattern[s] || null,
+    tom:      tomPattern[s]   || null,
+    bassFreq: bassPattern[s]  != null ? bassPattern[s] : null,
+    leadFreq: leadPattern[leadStepCounter] != null ? leadPattern[leadStepCounter] : null,
+  });
+  if(stepHistory.length > STEP_HISTORY_LEN) stepHistory.shift();
+}
+
+// ── TAP UI HELPERS
+function showTapDot(n){
+  document.getElementById('tap-dots').classList.add('visible');
+  for(let i=1;i<=6;i++){
+    const d=document.getElementById('tap-dot-'+i);
+    if(!d) continue;
+    if(i<=n){d.classList.add('lit');d.classList.remove('dim');}
+    else{d.classList.remove('lit');d.classList.add('dim');}
+  }
+}
+function hideTapDots(){
+  document.getElementById('tap-dots').classList.remove('visible');
+  for(let i=1;i<=6;i++){
+    const d=document.getElementById('tap-dot-'+i);
+    if(d) d.classList.remove('lit','dim');
+  }
+}
+
+function updateStutterRing(remaining, total){
+  const circumference = 339.3;
+  const offset = circumference * (1 - remaining / total);
+  const ring = document.getElementById('stutter-ring-progress');
+  ring.style.strokeDashoffset = offset;
+  const g = Math.round(68 * (remaining / total));
+  ring.style.stroke = `rgb(255,${g},0)`;
+  document.getElementById('stutter-count').textContent = remaining;
+}
+
+function setStepBarStutterStyle(on){
+  document.querySelectorAll('.step-pip').forEach(p=>{
+    if(on) p.classList.add('stutter-active');
+    else   p.classList.remove('stutter-active');
+  });
+}
+
+// ── STUTTER MODE (2-tap and 3-tap)
+function beginStutter(steps, repeats, modeLabel){
+  stutterSteps     = steps;
+  stutterPos       = 0;
+  stutterRepeats   = repeats;
+  stutterTotal     = repeats;
+  stutterStepsDone = 0;
+  stutterActive    = true;
+  document.getElementById('stutter-mode').textContent  = modeLabel;
+  document.getElementById('stutter-count').textContent = repeats;
+  document.getElementById('stutter-overlay').classList.add('active');
+  updateStutterRing(repeats, repeats);
+  setStepBarStutterStyle(true);
+  showHUD();
+}
+
+function endStutter(){
+  stutterActive = false;
+  document.getElementById('stutter-overlay').classList.remove('active');
+  setStepBarStutterStyle(false);
+  currentStep = stutterPos % timeSig;
+}
+
+function fireSnapSlot(evts, fn, t, sd){
+  if(!evts) return;
+  evts.forEach(ev=>{
+    if(!ev) return;
+    fn(t + (ev.offset||0)*sd, ev.vel||0.7);
+  });
+}
+
+// ── SPOTLIGHT MODE (4-tap)
+function beginSpotlight(){
+  if(spotlightActive||stutterActive) return;
+  spotlightActive         = true;
+  spotlightStepsRemaining = timeSig;
+  document.getElementById('stutter-mode').textContent  = 'LEAD SOLO';
+  document.getElementById('stutter-count').textContent = '◎';
+  document.getElementById('stutter-overlay').classList.add('active');
+  updateStutterRing(1,1);
+  document.getElementById('stutter-ring-progress').style.stroke = '#ffcc00';
+  setStepBarStutterStyle(true);
+  showHUD();
+}
+
+function endSpotlight(){
+  spotlightActive = false;
+  document.getElementById('stutter-overlay').classList.remove('active');
+  setStepBarStutterStyle(false);
+}
+
+// ── 5-TAP: FORCED HALFTIME — locks halftime until next part change
+function beginTapHalftime(){
+  if(drumSoloActive||stutterActive) return;
+  tapForcedHalftime = true;
+  enterHalftime();
+  // Freeze XY stillness detection so normal drift doesn't exit it
+  xyStillSince = Date.now(); // don't let the loop-extent check cancel it
+  document.getElementById('stutter-mode').textContent  = 'HALF TIME';
+  document.getElementById('stutter-count').textContent = '½';
+  document.getElementById('stutter-overlay').classList.add('active');
+  const ring = document.getElementById('stutter-ring-progress');
+  ring.style.strokeDashoffset = 0; // ring stays full — no countdown, waits for part change
+  ring.style.stroke = '#aa44ff';
+  setStepBarStutterStyle(true);
+  showHUD();
+}
+
+function endTapHalftime(){
+  if(!tapForcedHalftime) return;
+  tapForcedHalftime = false;
+  exitHalftime();
+  document.getElementById('stutter-overlay').classList.remove('active');
+  setStepBarStutterStyle(false);
+}
+
+// ── 6-TAP: DRUM SOLO — bass + lead muted for one full bar
+function beginDrumSolo(){
+  if(drumSoloActive||stutterActive) return;
+  drumSoloActive         = true;
+  drumSoloStepsRemaining = timeSig;
+  document.getElementById('stutter-mode').textContent  = 'DRUM SOLO';
+  document.getElementById('stutter-count').textContent = '◉';
+  document.getElementById('stutter-overlay').classList.add('active');
+  updateStutterRing(1, 1);
+  document.getElementById('stutter-ring-progress').style.stroke = '#ff2200';
+  setStepBarStutterStyle(true);
+  showHUD();
+}
+
+function endDrumSolo(){
+  drumSoloActive = false;
+  document.getElementById('stutter-overlay').classList.remove('active');
+  setStepBarStutterStyle(false);
+}
+
+// ── TAP DETECTION
+function isTap(downTime, downX, downY, upX, upY){
+  return Date.now() - downTime < TAP_MAX_DUR_MS &&
+         Math.hypot(upX-downX, upY-downY) < TAP_MAX_MOVE_PX;
+}
+
+function commitTaps(){
+  const n = tapHistory.length;
+  tapHistory = [];
+  hideTapDots();
+  if(n === 2){
+    const captured = stepHistory.slice(-2);
+    if(captured.length >= 1) beginStutter(captured, 4, '2× STUT');
+  } else if(n === 3){
+    const captured = stepHistory.slice(-8);
+    if(captured.length >= 1) beginStutter(captured, 2, '8× LOOP');
+  } else if(n === 4){
+    beginSpotlight();
+  } else if(n === 5){
+    beginTapHalftime();
+  } else if(n >= 6){
+    beginDrumSolo();
+  }
+}
+
+function onTapDetected(x, y){
+  const now = Date.now();
+  tapHistory = tapHistory.filter(t => now - t < TAP_STALE_MS);
+  tapHistory.push(now);
+  const count = tapHistory.length;
+  showTapDot(count);
+  spawnRipple(x, y);
+  clearTimeout(tapCommitTimer);
+  if(count >= 6){
+    // Max tap count — commit immediately
+    tapCommitTimer = setTimeout(()=>commitTaps(), 60);
+  } else if(count === 5){
+    // Wait a bit longer at 5 — gives tap 6 extra room to arrive
+    tapCommitTimer = setTimeout(()=>{
+      if(tapHistory.length >= 2) commitTaps();
+      else { tapHistory=[]; hideTapDots(); }
+    }, TAP_COMMIT_MS + 200);
+  } else {
+    tapCommitTimer = setTimeout(()=>{
+      if(tapHistory.length >= 2) commitTaps();
+      else { tapHistory=[]; hideTapDots(); }
+    }, TAP_COMMIT_MS);
+  }
+}
+
+// ════════════════════════════════════════════════════════
 // INPUT HANDLING
 // ════════════════════════════════════════════════════════
 
+// Quadrant overlay — fade on first gesture
+let _overlayFaded = false;
+function fadeOverlay(){
+  if(_overlayFaded) return;
+  _overlayFaded = true;
+  const el = document.getElementById('xy-overlay');
+  if(el) el.classList.add('fade');
+}
+
 function handleTouchStart(e){
   e.preventDefault();
-  stopXYLoop();
-  xyLoop=[];
-  xyActive=true;
-  xyStillSince = Date.now(); // reset halftime timer on new touch
-  const t=e.touches[0];
-  handleMove(t.clientX,t.clientY);
-  spawnRipple(t.clientX,t.clientY);
-  showHUD();
+  fadeOverlay();
+  tapDownTime = Date.now();
+  tapDownX    = e.touches[0].clientX;
+  tapDownY    = e.touches[0].clientY;
+  // Don't start XY drag yet — wait to see if this is a tap
 }
 function handleTouchMove(e){
-  e.preventDefault();if(!xyActive)return;
-  const t=e.touches[0];handleMove(t.clientX,t.clientY);
+  e.preventDefault();
+  const t = e.touches[0];
+  if(!xyActive){
+    if(Math.hypot(t.clientX-tapDownX, t.clientY-tapDownY) > TAP_MAX_MOVE_PX){
+      // Moved enough — treat as XY drag
+      stopXYLoop(); xyLoop=[];
+      xyActive=true;
+      xyStillSince=Date.now();
+      handleMove(t.clientX, t.clientY);
+      spawnRipple(t.clientX, t.clientY);
+      showHUD();
+    }
+  } else {
+    handleMove(t.clientX, t.clientY);
+  }
 }
 function handleTouchEnd(e){
   e.preventDefault();
-  xyActive=false;
-  // If the recorded loop is tiny the user held still — pre-arm halftime timer
-  if(getLoopExtent() < 0.015) xyStillSince = Date.now() - HALFTIME_THRESH_MS - 10;
-  startXYLoop();
+  const ct = e.changedTouches[0];
+  if(xyActive){
+    xyActive=false;
+    if(getLoopExtent() < 0.015) xyStillSince = Date.now() - HALFTIME_THRESH_MS - 10;
+    startXYLoop();
+  } else if(isTap(tapDownTime, tapDownX, tapDownY, ct.clientX, ct.clientY)){
+    onTapDetected(tapDownX, tapDownY);
+  }
 }
+
 function handleMouseDown(e){
-  stopXYLoop();
-  xyLoop=[];
-  xyActive=true;
-  xyStillSince = Date.now(); // reset halftime timer on new touch
-  handleMove(e.clientX,e.clientY);
-  spawnRipple(e.clientX,e.clientY);
-  showHUD();
+  fadeOverlay();
+  tapDownTime = Date.now();
+  tapDownX    = e.clientX;
+  tapDownY    = e.clientY;
 }
-function handleMouseMove(e){if(!xyActive)return;handleMove(e.clientX,e.clientY);}
-function handleMouseUp(){
-  xyActive=false;
-  if(getLoopExtent() < 0.015) xyStillSince = Date.now() - HALFTIME_THRESH_MS - 10;
-  startXYLoop();
+function handleMouseMove(e){
+  if(!xyActive){
+    if(Math.hypot(e.clientX-tapDownX, e.clientY-tapDownY) > TAP_MAX_MOVE_PX && e.buttons){
+      stopXYLoop(); xyLoop=[];
+      xyActive=true;
+      xyStillSince=Date.now();
+      handleMove(e.clientX, e.clientY);
+      spawnRipple(e.clientX, e.clientY);
+      showHUD();
+    }
+  } else if(e.buttons){
+    handleMove(e.clientX, e.clientY);
+  }
+}
+function handleMouseUp(e){
+  if(xyActive){
+    xyActive=false;
+    if(getLoopExtent() < 0.015) xyStillSince = Date.now() - HALFTIME_THRESH_MS - 10;
+    startXYLoop();
+  } else if(isTap(tapDownTime, tapDownX, tapDownY, e.clientX, e.clientY)){
+    onTapDetected(tapDownX, tapDownY);
+  }
 }
 
 function handleMove(cx,cy){
@@ -2052,6 +2562,5 @@ document.getElementById('init-btn').addEventListener('click',()=>{
   setTimeout(evolveDrums, PATTERN_MUTATE_MS * 0.7 + 2000);
 });
 </script>
-
 </body>
 </html>
